@@ -12,11 +12,11 @@
 
   <style>
     text { font-family: ui-monospace,'SF Mono','JetBrains Mono','Fira Code','DejaVu Sans Mono',Menlo,Consolas,monospace; white-space: pre; }
-    .prompt { font-size: 13px; fill: #5b6b80; }
+    .prompt { font-size: 13px; fill: #8b949e; }
     .cmd    { font-size: 13px; fill: #58a6ff; }
     .arg    { font-size: 13px; fill: #c5d2e0; }
     .ok     { font-size: 13px; fill: #3fb950; }
-    .dim    { font-size: 10.5px; fill: #31435a; letter-spacing: 2.0px; }
+    .dim    { font-size: 10.5px; fill: #7d8896; letter-spacing: 2.0px; }
     .dot    { stroke: #2b3a4d; stroke-width: 1; stroke-dasharray: 1.5 3.5;
                stroke-linecap: round; }
 

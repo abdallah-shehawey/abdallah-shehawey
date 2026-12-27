@@ -491,11 +491,11 @@ def footer_svg(L):
 
   <style>
     text {{ font-family: {MONO}; white-space: pre; }}
-    .prompt {{ font-size: {fs}px; fill: #5b6b80; }}
+    .prompt {{ font-size: {fs}px; fill: #8b949e; }}
     .cmd    {{ font-size: {fs}px; fill: #58a6ff; }}
     .arg    {{ font-size: {fs}px; fill: #c5d2e0; }}
     .ok     {{ font-size: {fs}px; fill: #3fb950; }}
-    .dim    {{ font-size: {L["dim"]}px; fill: #31435a; letter-spacing: {L["dim_ls"]}px; }}
+    .dim    {{ font-size: {L["dim"]}px; fill: #7d8896; letter-spacing: {L["dim_ls"]}px; }}
     .dot    {{ stroke: #2b3a4d; stroke-width: 1; stroke-dasharray: 1.5 3.5;
                stroke-linecap: round; }}
 
@@ -604,6 +604,15 @@ ICONS = {
     "briefcase": '<rect x="2.8" y="7" width="18.4" height="13" rx="2.2"/>'
                  '<path d="M8.6 7V5.4c0-1 .8-1.8 1.8-1.8h3.2c1 0 1.8.8 1.8 1.8V7"/>'
                  '<path d="M2.8 12.6h18.4"/>',
+    "grid": '<rect x="3.4" y="3.4" width="7" height="7" rx="1.7"/>'
+            '<rect x="13.6" y="3.4" width="7" height="7" rx="1.7"/>'
+            '<rect x="3.4" y="13.6" width="7" height="7" rx="1.7"/>'
+            '<rect x="13.6" y="13.6" width="7" height="7" rx="1.7"/>',
+    "car": '<path d="M3.2 20.8v-4.6l2-4.5a2 2 0 0 1 1.8-1.2h10a2 2 0 0 1 1.8 1.2l2 4.5v4.6"/>'
+           '<path d="M3.2 16.2h17.6M3.2 20.8h3.4M17.4 20.8h3.4"/>'
+           '<path d="M8.5 6.6a5 5 0 0 1 7 0M5.7 3.6a9 9 0 0 1 12.6 0"/>',
+    "chat": '<path d="M20.6 11.7a8.3 8.3 0 0 1-12.3 7.2l-4.9 1.5 1.6-4.7a8.3 8.3 0 1 1 15.6-4Z"/>'
+            '<path d="M8.8 10.2h6.9M8.8 13.7h4.4"/>',
     "chart": '<path d="M4 20.4h16"/><path d="M7.6 20.4v-6.2M12 20.4V6.4M16.4 20.4v-9.4"/>',
 }
 
