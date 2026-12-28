@@ -28,8 +28,8 @@ to AUTOSAR and Embedded Linux, with a focus on the automotive field. Based in El
 
 <p align="center">
   <picture>
-    <source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/lcd.svg?v=8e1001d80e" width="540" height="258">
-    <img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/lcd.svg?v=8e1001d80e" width="540" alt="A 20x4 character LCD. Screen 1: Hello, world! I'm Abdallah. Screen 2: 650+ training hours; 20+ embedded builds; 200+ students taught; 5-star C on HackerRank. Screen 3: Right now: work NiroTronix; learn AUTOSAR, Yocto; write shinux blog." />
+    <source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/lcd.svg?v=9d76f0b5ab" width="540" height="258">
+    <img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/lcd.svg?v=9d76f0b5ab" width="540" alt="A 20x4 character LCD. Screen 1: Hello, world! I'm Abdallah. Screen 2: 650+ training hours; 20+ embedded builds; 5-star C on HackerRank. Screen 3: Right now: work NiroTronix; learn AUTOSAR, Yocto; write shinux blog." />
   </picture>
 </p>
 

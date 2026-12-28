@@ -99,7 +99,7 @@ LINKS = [
 # The LCD: (seconds on screen, up to four lines of up to 20 characters). * is a star.
 SCREENS = [
     (2.6, ["Hello, world!", "I'm Abdallah.", "", ">"]),
-    (6.4, ["650+ training hours", "20+  embedded builds", "200+ students taught", "5*   C on HackerRank"]),
+    (6.4, ["650+ training hours", "20+  embedded builds", "5*   C on HackerRank"]),
     (5.0, ["Right now:", "work  NiroTronix", "learn AUTOSAR, Yocto", "write shinux blog"]),
 ]
 
