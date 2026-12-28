@@ -7,7 +7,7 @@
 from hashlib import sha1
 
 from data import BRANCHES, CAREER
-from kit import BLUE, DIM, FAINT, TEXT, WHITE, YELLOW, keyframes, num, save, text, width, window
+from kit import BLUE, DIM, FAINT, WHITE, YELLOW, keyframes, num, save, text, width, window
 
 
 def graph(rows, lane_x, ys, r):

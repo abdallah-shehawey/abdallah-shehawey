@@ -6,7 +6,7 @@
 400px wide on purpose: two fit side by side in GitHub's README column, one on a phone.
 """
 
-from kit import (BLUE, DIM, FAINT, GREEN, LINE, MONO, ORANGE, PURPLE, RED, TEXT, WHITE, YELLOW, blink,
+from kit import (BLUE, DIM, FAINT, GREEN, LINE, MONO, ORANGE, RED, TEXT, WHITE, YELLOW, blink,
                  escape, keyframes, num, save, text, width)
 
 W, H, ART = 400, 188, 104

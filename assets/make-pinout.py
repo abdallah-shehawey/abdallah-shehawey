@@ -7,7 +7,7 @@ The pins come from PINS and GROUPS in data.py. The big card is drawn decapped, w
 showing and a bond wire to every pin, and the groups light up one after the other.
 """
 
-from kit import (ADVANCE, BLUE, DIM, FAINT, GREEN, LINE, TEXT, WHITE, escape, keyframes, logo_size,
+from kit import (BLUE, DIM, FAINT, TEXT, WHITE, keyframes, logo_size,
                  num, save, symbols, text, width, window)
 from data import COLOURS, FUNCTION, GROUPS, PINS, SHORT
 
