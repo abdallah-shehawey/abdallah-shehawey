@@ -104,7 +104,7 @@ SCREENS = [
 ]
 
 # The career graph: (branch, colour, row it was cut from, row that merged it), trunk first.
-# Rows count from the top, newest first, the way `git log` prints them.
+# Rows count from the top, newest first, the way `git log` prints them. `kind` is the badge.
 BRANCHES = [
     ("main", BLUE, None, None),
     ("university", PURPLE, 13, 1),
@@ -112,20 +112,20 @@ BRANCHES = [
     ("community", ORANGE, 13, None),
 ]
 CAREER = [
-    dict(branch="main", when="2026-06 .. now", title="NiroTronix", note="Embedded Software Engineer & PCB Designer", head=True),
-    dict(branch="main", when="2026-05", title="Graduated from Al-Azhar", note="Very Good, V2X project: Excellent", tag="v1.0"),
-    dict(branch="university", when="2025 .. 2026", title="V2X Collision Avoidance", note="graduation project, team lead of eight"),
-    dict(branch="training", when="2025-07 .. 2026-02", title="STMicroelectronics", note="8 months of Linux system programming"),
-    dict(branch="training", when="2025-07 .. now", title="Embedded Linux", note="self-study: boot, toolchains, kernel basics"),
-    dict(branch="training", when="2025-07 .. 2025-08", title="ITI", note="Embedded Systems ARM track, 150 hours"),
-    dict(branch="community", when="2024-10 .. 2025-05", title="AZEX", note="Vice Head of Embedded"),
-    dict(branch="main", when="2024-08", title="Joined GitHub", note="first repos: ATmega32 drivers in C"),
-    dict(branch="training", when="2024-07 .. now", title="Advanced Embedded Diploma", note="STM32 and ARM Cortex-M, 268 hours"),
-    dict(branch="community", when="2024-04 .. 2024-09", title="Google Developer Groups (GDSC)", note="Embedded Core Team, Al-Azhar"),
-    dict(branch="community", when="2024-03 .. 2024-09", title="AZEX", note="Embedded Instructor"),
-    dict(branch="training", when="2024-03 .. 2024-07", title="NTI", note="Embedded Software Programming course, AVR"),
-    dict(branch="training", when="2023-07 .. 2024-01", title="Embedded Systems Diploma", note="C, AVR and RTOS basics, 230 hours"),
-    dict(branch="main", when="2021-10", title="Initial commit", note="Electronics & Communication, Al-Azhar"),
+    dict(branch="main", when="2026-06 .. now", kind="full-time", title="NiroTronix", note="Embedded Software Engineer & PCB Designer", head=True),
+    dict(branch="main", when="2026-05", kind="degree", title="Graduated from Al-Azhar", note="Very Good, V2X project: Excellent", tag=True),
+    dict(branch="university", when="2025 .. 2026", kind="project", title="V2X Collision Avoidance", note="graduation project, team lead of eight"),
+    dict(branch="training", when="2025-07 .. 2026-02", kind="training", title="STMicroelectronics", note="8 months of Linux system programming"),
+    dict(branch="training", when="2025-07 .. now", kind="self-study", title="Embedded Linux", note="boot, toolchains, kernel basics"),
+    dict(branch="training", when="2025-07 .. 2025-08", kind="training", title="ITI", note="Embedded Systems ARM track, 150 hours"),
+    dict(branch="community", when="2024-10 .. 2025-05", kind="team", title="AZEX", note="Vice Head of Embedded"),
+    dict(branch="main", when="2024-08", kind="open source", title="Joined GitHub", note="first repos: ATmega32 drivers in C"),
+    dict(branch="training", when="2024-07 .. now", kind="diploma", title="Advanced Embedded Diploma", note="STM32 and ARM Cortex-M, 268 hours"),
+    dict(branch="community", when="2024-04 .. 2024-09", kind="team", title="Google Developer Groups (GDSC)", note="Embedded Core Team, Al-Azhar"),
+    dict(branch="community", when="2024-03 .. 2024-09", kind="team", title="AZEX", note="Embedded Instructor"),
+    dict(branch="training", when="2024-03 .. 2024-07", kind="course", title="NTI", note="Embedded Software Programming, AVR"),
+    dict(branch="training", when="2023-07 .. 2024-01", kind="diploma", title="Embedded Systems Diploma", note="C, AVR and RTOS basics, 230 hours"),
+    dict(branch="main", when="2021-10", kind="university", title="Initial commit", note="Electronics & Communication, Al-Azhar"),
 ]
 
 # The blog list in README.md: where the posts come from, and how many to show.
