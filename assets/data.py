@@ -107,9 +107,9 @@ SCREENS = [
 # Rows count from the top, newest first, the way `git log` prints them. `kind` is the badge.
 BRANCHES = [
     ("main", BLUE, None, None),
-    ("university", PURPLE, 13, 1),
-    ("training", GREEN, 13, 0),
-    ("community", ORANGE, 13, None),
+    ("university", PURPLE, 14, 1),
+    ("training", GREEN, 14, 0),
+    ("community", ORANGE, 14, None),
 ]
 CAREER = [
     dict(branch="main", when="2026-06 .. now", kind="full-time", title="NiroTronix", note="Embedded Software Engineer & PCB Designer", head=True),
@@ -125,7 +125,8 @@ CAREER = [
     dict(branch="community", when="2024-03 .. 2024-09", kind="team", title="AZEX", note="Embedded Instructor"),
     dict(branch="training", when="2024-03 .. 2024-07", kind="course", title="NTI", note="Embedded Software Programming, AVR"),
     dict(branch="training", when="2023-07 .. 2024-01", kind="diploma", title="Embedded Systems Diploma", note="C, AVR and RTOS basics, 230 hours"),
-    dict(branch="main", when="2021-10", kind="university", title="Initial commit", note="Electronics & Communication, Al-Azhar"),
+    dict(branch="university", when="2022-10", kind="major", title="Electronics & Communication", note="my department after the prep year"),
+    dict(branch="main", when="2021-10", kind="university", title="Initial commit", note="Al-Azhar Engineering, preparatory year"),
 ]
 
 # The blog list in README.md: where the posts come from, and how many to show.
