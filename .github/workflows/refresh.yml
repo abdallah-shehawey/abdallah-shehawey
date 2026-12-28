@@ -1,0 +1,48 @@
+name: Refresh
+
+# Every morning: redraw the activity capture, and list a new blog post if I published one.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [assets/make-activity.py, assets/kit.py, .github/workflows/refresh.yml]
+
+permissions:
+  contents: write
+
+concurrency: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set the author of the robot commits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Redraw the activity capture
+        run: python3 assets/make-activity.py output
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # A single commit without a parent, so the branch never grows beyond three files.
+      - name: Publish it on the output branch
+        run: |
+          git add --force output
+          commit=$(git commit-tree "$(git write-tree --prefix=output/)" -m "chore: refresh the activity capture")
+          git reset --quiet
+          git push --force origin "$commit:refs/heads/output"
+
+      - name: List new blog posts
+        run: |
+          python3 assets/update-posts.py
+          if ! git diff --quiet README.md; then
+            git commit --quiet --message "docs(readme): list new blog posts" README.md
+            git push origin HEAD:main
+          fi

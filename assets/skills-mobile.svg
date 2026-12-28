@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="1332"
-     viewBox="0 0 440 1332" role="img" aria-label="Skills and tools">
-  <title>Skills and tools</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="346" height="1384" viewBox="0 0 346 1384" role="img">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/>
-    </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8b949e"/><stop offset="0.48" stop-color="#58a6ff"/>
-      <stop offset="1" stop-color="#8b949e"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b949e"/><stop offset=".48" stop-color="#58a6ff"/><stop offset="1" stop-color="#8b949e"/></linearGradient>
     <symbol id="c" viewBox="0 0 128 128"><path fill="#a8b9cc" d="M125 50c-4-32-24-50-62-50C29 0 3 24 3 64c0 39 24 64 64 64 32 0 55-19 58-50H87c-2 11-8 20-20 20-21 0-24-16-24-33 0-23 8-35 22-35 13 0 20 7 22 20z"/></symbol>
     <symbol id="embedded-c" viewBox="0 0 128 128"><path fill="#a8b9cc" d="M25.6 0c-.9 0-1.6 .9-1.6 2v11.2h-6.2c-2.1 0-3.7 1.3-3.7 3V24h-12c-1.1 0-2 .7-2 1.6v4.8c0 .9 .9 1.6 2 1.6h12v10h-12c-1.1 0-2 .7-2 1.6v4.8c0 .9 .9 1.6 2 1.6h12v10h-12c-1.1 0-2 .7-2 1.6v4.8c0 .9 .9 1.6 2 1.6h12v10h-12c-1.1 0-2 .7-2 1.6v4.8c0 .9 .9 1.6 2 1.6h12v10h-12c-1.1 0-2 .7-2 1.6v4.8c0 .9 .9 1.6 2 1.6h12v7c0 1.7 1.7 3 3.8 3h6.3v12c0 1.1 .7 2 1.6 2h4.8c.9 0 1.6-.9 1.6-2v-12h10v12c0 1.1 .7 2 1.6 2h4.8c.9 0 1.6-.9 1.6-2v-12h10v12c0 1.1 .7 2 1.6 2h4.8c.9 0 1.6-.9 1.6-2v-12h10v12c0 1.1 .7 2 1.6 2h4.8c.9 0 1.6-.9 1.6-2v-12h10v12c0 1.1 .7 2 1.6 2h4.8c.9 0 1.6-.9 1.6-2v-12h6.3c2.1 0 3.8-1.3 3.8-3v-7h12c1.1 0 2-.7 2-1.6v-4.8c0-.9-.9-1.6-2-1.6h-12V86h12c1.1 0 2-.7 2-1.6v-4.8c0-.9-.9-1.6-2-1.6h-12V68h12c1.1 0 2-.7 2-1.6v-4.8c0-.9-.9-1.6-2-1.6h-12V50h12c1.1 0 2-.7 2-1.6v-4.8c0-.9-.9-1.6-2-1.6h-12V32h12c1.1 0 2-.7 2-1.6v-4.8c0-.9-.9-1.6-2-1.6h-12v-7.8c0-1.7-1.7-3-3.7-3h-6.2V2c0-1.1-.7-2-1.6-2H98c-.9 0-1.6 .9-1.6 2v11.2h-10V2c0-1.1-.7-2-1.6-2H80c-.9 0-1.6 .9-1.6 2v11.2h-10V2c0-1.1-.7-2-1.6-2H62c-.9 0-1.6 .9-1.6 2v11.2h-10V2c0-1.1-.7-2-1.6-2H44c-.9 0-1.6 .9-1.6 2v11.2h-10V2c0-1.1-.7-2-1.6-2zM23 20a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3zm41 4.5c14.7 0 27.5 8.1 34.3 20l-13 7.5C81.1 44.5 73.1 39.5 64 39.5c-13.5 0-24.5 11-24.5 24.5s11 24.5 24.5 24.5c9.1 0 17.1-5 21.3-12.4l12.9 7.6c-6.8 11.8-19.6 19.8-34.2 19.8-21.8 0-39.5-17.7-39.5-39.5S42.2 24.5 64 24.5z"/></symbol>
     <symbol id="cplusplus" viewBox="0 0 128 128"><path fill="#00599c" d="M118.8 95.8c.9-1.5 1.4-3.3 1.4-4.8V36.8c0-1.6-.6-3.3-1.4-4.8l-55.3 31.9Zm0 0"/><path fill="#004482" d="m68.4 126.6 46.9-27.1c1.4-.8 2.6-2.1 3.5-3.7l-55.3-31.9L8.1 95.8c.9 1.5 2.1 2.9 3.5 3.7l46.9 27.1c2.7 1.6 7.1 1.6 9.8 0Zm0 0"/><path fill="#659ad2" d="M118.8 31.9c-.9-1.5-2.1-2.9-3.5-3.7L68.4 1.2c-2.7-1.6-7.1-1.6-9.8 0L11.6 28.3C8.9 29.8 6.7 33.7 6.7 36.8v54.2c0 1.6 .6 3.3 1.4 4.8L63.4 63.9Zm0 0"/><path fill="#fff" d="M63.4 26c-20.9 0-37.8 17-37.8 37.8s17 37.8 37.8 37.8c13.5 0 26-7.2 32.8-18.9L79.8 73.3c-3.4 5.8-9.7 9.5-16.4 9.5-10.4 0-18.9-8.5-18.9-18.9 0-10.4 8.5-18.9 18.9-18.9 6.7 0 13 3.6 16.4 9.5l16.4-9.5c-6.8-11.7-19.3-18.9-32.8-18.9zM92.9 57.6v4.2h-4.2v4.2h4.2v4.2h4.2V66h4.2v-4.2h-4.2V57.6H92.9zm15.8 0v4.2h-4.2v4.2h4.2v4.2h4.2V66h4.2v-4.2h-4.2V57.6h-4.2z"/></symbol>
@@ -70,105 +63,94 @@
     <symbol id="ansible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#ee0000" d="M10.62 11.47l4.69 3.69-3.1-7.66zM12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.8 17.3c-.01 .47-.4 .84-.88 .83-.24 0-.42-.09-.66-.29l-6.19-5-2.08 5.2H6.19L11.44 5.44c.12-.31 .43-.52 .76-.51 .33-.01 .63 .19 .74 .51l4.77 11.49c.04 .11 .08 .23 .08 .35 0 .01 0 .01 0 .02z"/></symbol>
     <symbol id="markdown" viewBox="0 4.61 24 14.78"><path fill="#c9d1d9" d="M22.27 19.39H1.73A1.73 1.73 0 0 1 0 17.66V6.34a1.73 1.73 0 0 1 1.73-1.73h20.54A1.73 1.73 0 0 1 24 6.34v11.31a1.73 1.73 0 0 1-1.73 1.73zM5.77 15.92v-4.5l2.31 2.88 2.31-2.88v4.5h2.31V8.08h-2.31l-2.31 2.88-2.31-2.88H3.46v7.85zM21.23 12h-2.31V8.08h-2.31V12h-2.31l3.46 4.04z"/></symbol>
   </defs>
-  <style>
-    text  { font-family: ui-monospace,'SF Mono','JetBrains Mono','Fira Code','DejaVu Sans Mono',Menlo,Consolas,monospace; white-space: pre; }
-    .bar  { font-size: 10.5px; fill: #8b949e; }
-    .k    { font-size: 13.5px; fill: #58a6ff; font-weight: 600; }
-    .t    { font-size: 12.5px; fill: #dbe2ea; }
-    .chip { fill: #1b222c; stroke: #323b47; }
-    .rl   { stroke: #262d37; }
-    .ld   { stroke: #3d4855; stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
-  </style>
-
-  <rect width="440" height="1332" rx="18" fill="url(#bg)"/>
-  <path d="M3 32V19a16 16 0 0 1 16-16H421a16 16 0 0 1 16 16V32Z" fill="#161b22"/>
-  <line class="rl" x1="3" y1="32" x2="437" y2="32"/>
-  <circle cx="24" cy="17.5" r="4.5" fill="#58a6ff" opacity="0.88"/>
-  <circle cx="42" cy="17.5" r="4.5" fill="#8b949e" opacity="0.70"/>
-  <circle cx="60" cy="17.5" r="4.5" fill="#8b949e" opacity="0.78"/>
-  <text class="bar" x="220" y="21" text-anchor="middle">shehawey@embedded  ~  %  ./skills --all<tspan fill="#58a6ff"> &#9608;</tspan></text>
-    <text class="k" x="20" y="61.0">Languages:</text>
-    <rect class="chip" x="20.0" y="74.0" width="48.5" height="32" rx="8"/><use href="#c" x="29.0" y="81.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="94.4" textLength="7.5">C</text>
-    <rect class="chip" x="75.5" y="74.0" width="116.0" height="32" rx="8"/><use href="#embedded-c" x="84.5" y="81.5" width="17.0" height="17.0"/><text class="t" x="107.5" y="94.4" textLength="75.0">Embedded C</text>
-    <rect class="chip" x="198.5" y="74.0" width="63.5" height="32" rx="8"/><use href="#cplusplus" x="207.5" y="81.5" width="17.0" height="17.0"/><text class="t" x="230.5" y="94.4" textLength="22.5">C++</text>
-    <rect class="chip" x="269.0" y="74.0" width="85.8" height="32" rx="8"/><use href="#python" x="278.0" y="81.5" width="16.8" height="17.0"/><text class="t" x="300.8" y="94.4" textLength="45.0">Python</text>
-    <rect class="chip" x="20.0" y="113.0" width="101.0" height="32" rx="8"/><use href="#assembly" x="29.0" y="120.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="133.4" textLength="60.0">Assembly</text>
-    <rect class="chip" x="128.0" y="113.0" width="71.0" height="32" rx="8"/><use href="#bash" x="137.0" y="120.5" width="17.0" height="17.0"/><text class="t" x="160.0" y="133.4" textLength="30.0">Bash</text>
-    <rect class="chip" x="206.0" y="113.0" width="87.1" height="32" rx="8"/><use href="#verilog" x="215.0" y="120.5" width="10.6" height="17.0"/><text class="t" x="231.6" y="133.4" textLength="52.5">Verilog</text>
-    <rect class="chip" x="300.1" y="113.0" width="87.7" height="32" rx="8"/><use href="#matlab" x="309.1" y="120.5" width="18.7" height="17.0"/><text class="t" x="333.9" y="133.4" textLength="45.0">MATLAB</text>
-    <line class="rl" x1="20" y1="159.0" x2="420" y2="159.0"/>
-    <text class="k" x="20" y="182.0">MCUs &amp; RTOS:</text>
-    <rect class="chip" x="20.0" y="195.0" width="84.5" height="32" rx="8"/><use href="#st" x="29.0" y="204.9" width="23.0" height="12.2"/><text class="t" x="58.0" y="215.4" textLength="37.5">STM32</text>
-    <rect class="chip" x="111.5" y="195.0" width="136.9" height="32" rx="8"/><use href="#arm" x="120.5" y="207.5" width="23.0" height="7.0"/><text class="t" x="149.4" y="215.4" textLength="90.0">ARM Cortex-M</text>
-    <rect class="chip" x="255.4" y="195.0" width="63.5" height="32" rx="8"/><use href="#avr" x="264.4" y="202.5" width="17.0" height="17.0"/><text class="t" x="287.4" y="215.4" textLength="22.5">AVR</text>
-    <rect class="chip" x="20.0" y="234.0" width="101.0" height="32" rx="8"/><use href="#atmega" x="29.0" y="241.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="254.4" textLength="60.0">ATmega32</text>
-    <rect class="chip" x="128.0" y="234.0" width="63.5" height="32" rx="8"/><use href="#pic" x="137.0" y="241.5" width="17.0" height="17.0"/><text class="t" x="160.0" y="254.4" textLength="22.5">PIC</text>
-    <rect class="chip" x="198.5" y="234.0" width="78.5" height="32" rx="8"/><use href="#espressif" x="207.5" y="241.5" width="17.0" height="17.0"/><text class="t" x="230.5" y="254.4" textLength="37.5">ESP32</text>
-    <rect class="chip" x="284.0" y="234.0" width="101.0" height="32" rx="8"/><use href="#freertos" x="293.0" y="241.5" width="17.0" height="17.0"/><text class="t" x="316.0" y="254.4" textLength="60.0">FreeRTOS</text>
-    <line class="rl" x1="20" y1="280.0" x2="420" y2="280.0"/>
-    <text class="k" x="20" y="303.0">Automotive:</text>
-    <rect class="chip" x="20.0" y="316.0" width="93.5" height="32" rx="8"/><use href="#autosar" x="29.0" y="323.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="336.4" textLength="52.5">AUTOSAR</text>
-    <rect class="chip" x="120.5" y="316.0" width="63.5" height="32" rx="8"/><use href="#can" x="129.5" y="323.5" width="17.0" height="17.0"/><text class="t" x="152.5" y="336.4" textLength="22.5">CAN</text>
-    <rect class="chip" x="191.0" y="316.0" width="63.5" height="32" rx="8"/><use href="#lin" x="200.0" y="323.5" width="17.0" height="17.0"/><text class="t" x="223.0" y="336.4" textLength="22.5">LIN</text>
-    <rect class="chip" x="261.5" y="316.0" width="116.0" height="32" rx="8"/><use href="#v2x" x="270.5" y="323.5" width="17.0" height="17.0"/><text class="t" x="293.5" y="336.4" textLength="75.0">DSRC / V2X</text>
-    <line class="rl" x1="20" y1="362.0" x2="420" y2="362.0"/>
-    <text class="k" x="20" y="385.0">Interfaces:</text>
-    <rect class="chip" x="20.0" y="398.0" width="71.0" height="32" rx="8"/><use href="#uart" x="29.0" y="405.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="418.4" textLength="30.0">UART</text>
-    <rect class="chip" x="98.0" y="398.0" width="63.5" height="32" rx="8"/><use href="#spi" x="107.0" y="405.5" width="17.0" height="17.0"/><text class="t" x="130.0" y="418.4" textLength="22.5">SPI</text>
-    <rect class="chip" x="168.5" y="398.0" width="63.5" height="32" rx="8"/><use href="#i2c" x="177.5" y="405.5" width="17.0" height="17.0"/><text class="t" x="200.5" y="418.4" textLength="22.5">I2C</text>
-    <rect class="chip" x="239.0" y="398.0" width="101.0" height="32" rx="8"/><use href="#ethernet" x="248.0" y="405.5" width="17.0" height="17.0"/><text class="t" x="271.0" y="418.4" textLength="60.0">Ethernet</text>
-    <line class="rl" x1="20" y1="444.0" x2="420" y2="444.0"/>
-    <text class="k" x="20" y="467.0">PCB Design:</text>
-    <rect class="chip" x="20.0" y="480.0" width="77.3" height="32" rx="8"/><use href="#kicad" x="29.0" y="487.5" width="15.8" height="17.0"/><text class="t" x="50.8" y="500.4" textLength="37.5">KiCad</text>
-    <rect class="chip" x="104.3" y="480.0" width="168.5" height="32" rx="8"/><use href="#schematic" x="113.3" y="487.5" width="17.0" height="17.0"/><text class="t" x="136.3" y="500.4" textLength="127.5">Schematic Capture</text>
-    <rect class="chip" x="20.0" y="519.0" width="191.0" height="32" rx="8"/><use href="#pcb" x="29.0" y="526.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="539.4" textLength="150.0">PCB Layout &amp; Routing</text>
-    <rect class="chip" x="20.0" y="558.0" width="183.5" height="32" rx="8"/><use href="#component" x="29.0" y="565.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="578.4" textLength="142.5">Component Selection</text>
-    <rect class="chip" x="210.5" y="558.0" width="108.5" height="32" rx="8"/><use href="#erc" x="219.5" y="565.5" width="17.0" height="17.0"/><text class="t" x="242.5" y="578.4" textLength="67.5">ERC / DRC</text>
-    <rect class="chip" x="20.0" y="597.0" width="191.0" height="32" rx="8"/><use href="#gerber" x="29.0" y="604.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="617.4" textLength="150.0">Gerber / Drill / BOM</text>
-    <rect class="chip" x="218.0" y="597.0" width="99.5" height="32" rx="8"/><use href="#proteus" x="227.0" y="605.0" width="23.0" height="16.1"/><text class="t" x="255.9" y="617.4" textLength="52.5">Proteus</text>
-    <line class="rl" x1="20" y1="643.0" x2="420" y2="643.0"/>
-    <text class="k" x="20" y="666.0">Embedded Linux:</text>
-    <rect class="chip" x="20.0" y="679.0" width="131.0" height="32" rx="8"/><use href="#linux" x="29.0" y="686.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="699.4" textLength="90.0">Linux Kernel</text>
-    <rect class="chip" x="158.0" y="679.0" width="146.0" height="32" rx="8"/><use href="#driver" x="167.0" y="686.5" width="17.0" height="17.0"/><text class="t" x="190.0" y="699.4" textLength="105.0">Device Drivers</text>
-    <rect class="chip" x="20.0" y="718.0" width="78.5" height="32" rx="8"/><use href="#yocto" x="29.0" y="725.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="738.4" textLength="37.5">Yocto</text>
-    <rect class="chip" x="105.5" y="718.0" width="108.5" height="32" rx="8"/><use href="#buildroot" x="114.5" y="725.5" width="17.0" height="17.0"/><text class="t" x="137.5" y="738.4" textLength="67.5">Buildroot</text>
-    <rect class="chip" x="221.0" y="718.0" width="71.0" height="32" rx="8"/><use href="#qemu" x="230.0" y="725.5" width="17.0" height="17.0"/><text class="t" x="253.0" y="738.4" textLength="30.0">QEMU</text>
-    <rect class="chip" x="20.0" y="757.0" width="93.5" height="32" rx="8"/><use href="#service" x="29.0" y="764.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="777.4" textLength="52.5">systemd</text>
-    <rect class="chip" x="120.5" y="757.0" width="127.6" height="32" rx="8"/><use href="#raspberrypi" x="129.5" y="764.5" width="13.6" height="17.0"/><text class="t" x="149.1" y="777.4" textLength="90.0">Raspberry Pi</text>
-    <line class="rl" x1="20" y1="803.0" x2="420" y2="803.0"/>
-    <text class="k" x="20" y="826.0">Toolchain:</text>
-    <rect class="chip" x="20.0" y="839.0" width="63.5" height="32" rx="8"/><use href="#gnu" x="29.0" y="846.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="859.4" textLength="22.5">GNU</text>
-    <rect class="chip" x="90.5" y="839.0" width="63.5" height="32" rx="8"/><use href="#gcc" x="99.5" y="846.5" width="17.0" height="17.0"/><text class="t" x="122.5" y="859.4" textLength="22.5">GCC</text>
-    <rect class="chip" x="161.0" y="839.0" width="174.4" height="32" rx="8"/><use href="#arm" x="170.0" y="851.5" width="23.0" height="7.0"/><text class="t" x="198.9" y="859.4" textLength="127.5">arm-none-eabi-gcc</text>
-    <rect class="chip" x="20.0" y="878.0" width="93.5" height="32" rx="8"/><use href="#gcc" x="29.0" y="885.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="898.4" textLength="52.5">avr-gcc</text>
-    <rect class="chip" x="120.5" y="878.0" width="63.5" height="32" rx="8"/><use href="#compiler" x="129.5" y="885.5" width="17.0" height="17.0"/><text class="t" x="152.5" y="898.4" textLength="22.5">XC8</text>
-    <rect class="chip" x="191.0" y="878.0" width="63.5" height="32" rx="8"/><use href="#gdb" x="200.0" y="885.5" width="17.0" height="17.0"/><text class="t" x="223.0" y="898.4" textLength="22.5">GDB</text>
-    <rect class="chip" x="261.5" y="878.0" width="71.0" height="32" rx="8"/><use href="#make" x="270.5" y="885.5" width="17.0" height="17.0"/><text class="t" x="293.5" y="898.4" textLength="30.0">Make</text>
-    <line class="rl" x1="20" y1="924.0" x2="420" y2="924.0"/>
-    <text class="k" x="20" y="947.0">IDEs:</text>
-    <rect class="chip" x="20.0" y="960.0" width="131.0" height="32" rx="8"/><use href="#cubeide" x="29.0" y="967.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="980.4" textLength="90.0">STM32CubeIDE</text>
-    <rect class="chip" x="158.0" y="960.0" width="93.5" height="32" rx="8"/><use href="#mplab" x="167.0" y="967.5" width="17.0" height="17.0"/><text class="t" x="190.0" y="980.4" textLength="52.5">MPLAB X</text>
-    <rect class="chip" x="258.5" y="960.0" width="131.0" height="32" rx="8"/><use href="#atmel" x="267.5" y="967.5" width="17.0" height="17.0"/><text class="t" x="290.5" y="980.4" textLength="90.0">Atmel Studio</text>
-    <rect class="chip" x="20.0" y="999.0" width="131.0" height="32" rx="8"/><use href="#keil" x="29.0" y="1006.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="1019.4" textLength="90.0">Keil µVision</text>
-    <rect class="chip" x="158.0" y="999.0" width="93.5" height="32" rx="8"/><use href="#vscode" x="167.0" y="1006.5" width="17.0" height="17.0"/><text class="t" x="190.0" y="1019.4" textLength="52.5">VS Code</text>
-    <rect class="chip" x="258.5" y="999.0" width="93.5" height="32" rx="8"/><use href="#eclipse" x="267.5" y="1006.5" width="17.0" height="17.0"/><text class="t" x="290.5" y="1019.4" textLength="52.5">Eclipse</text>
-    <line class="rl" x1="20" y1="1045.0" x2="420" y2="1045.0"/>
-    <text class="k" x="20" y="1068.0">Debug &amp; Test:</text>
-    <rect class="chip" x="20.0" y="1081.0" width="116.0" height="32" rx="8"/><use href="#jtag" x="29.0" y="1088.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="1101.4" textLength="75.0">JTAG / SWD</text>
-    <rect class="chip" x="143.0" y="1081.0" width="146.0" height="32" rx="8"/><use href="#logic" x="152.0" y="1088.5" width="17.0" height="17.0"/><text class="t" x="175.0" y="1101.4" textLength="105.0">Logic Analyzer</text>
-    <rect class="chip" x="20.0" y="1120.0" width="131.0" height="32" rx="8"/><use href="#scope" x="29.0" y="1127.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="1140.4" textLength="90.0">Oscilloscope</text>
-    <rect class="chip" x="158.0" y="1120.0" width="131.0" height="32" rx="8"/><use href="#test" x="167.0" y="1127.5" width="17.0" height="17.0"/><text class="t" x="190.0" y="1140.4" textLength="90.0">Unit Testing</text>
-    <line class="rl" x1="20" y1="1166.0" x2="420" y2="1166.0"/>
-    <text class="k" x="20" y="1189.0">OS &amp; DevOps:</text>
-    <rect class="chip" x="20.0" y="1202.0" width="78.5" height="32" rx="8"/><use href="#linux" x="29.0" y="1209.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="1222.4" textLength="37.5">Linux</text>
-    <rect class="chip" x="105.5" y="1202.0" width="86.0" height="32" rx="8"/><use href="#fedora" x="114.5" y="1209.5" width="17.0" height="17.0"/><text class="t" x="137.5" y="1222.4" textLength="45.0">Fedora</text>
-    <rect class="chip" x="198.5" y="1202.0" width="86.0" height="32" rx="8"/><use href="#ubuntu" x="207.5" y="1209.5" width="17.0" height="17.0"/><text class="t" x="230.5" y="1222.4" textLength="45.0">Ubuntu</text>
-    <rect class="chip" x="20.0" y="1241.0" width="69.5" height="32" rx="8"/><use href="#zsh" x="29.0" y="1250.3" width="23.0" height="13.3"/><text class="t" x="58.0" y="1261.4" textLength="22.5">zsh</text>
-    <rect class="chip" x="96.5" y="1241.0" width="63.5" height="32" rx="8"/><use href="#git" x="105.5" y="1248.5" width="17.0" height="17.0"/><text class="t" x="128.4" y="1261.4" textLength="22.5">Git</text>
-    <rect class="chip" x="166.9" y="1241.0" width="86.0" height="32" rx="8"/><use href="#github" x="175.9" y="1248.5" width="17.0" height="17.0"/><text class="t" x="198.9" y="1261.4" textLength="45.0">GitHub</text>
-    <rect class="chip" x="259.9" y="1241.0" width="92.0" height="32" rx="8"/><use href="#docker" x="268.9" y="1250.3" width="23.0" height="13.4"/><text class="t" x="297.9" y="1261.4" textLength="45.0">Docker</text>
-    <rect class="chip" x="20.0" y="1280.0" width="93.5" height="32" rx="8"/><use href="#ansible" x="29.0" y="1287.5" width="17.0" height="17.0"/><text class="t" x="52.0" y="1300.4" textLength="52.5">Ansible</text>
-    <rect class="chip" x="120.5" y="1280.0" width="107.0" height="32" rx="8"/><use href="#markdown" x="129.5" y="1288.9" width="23.0" height="14.1"/><text class="t" x="158.4" y="1300.4" textLength="60.0">Markdown</text>
-  <rect x="3" y="3" width="434" height="1326" rx="16" fill="none"
-        stroke="url(#edge)" stroke-width="2" opacity="0.76"/>
+  <style>text{font-family:ui-monospace,'SF Mono','JetBrains Mono','Fira Code','DejaVu Sans Mono',Menlo,Consolas,monospace;font-variant-ligatures:none;white-space:pre}.chip{fill:#1b222c;stroke:#323b47}.rl{stroke:#262d37}.ld{stroke:#3d4855;stroke-dasharray:1.5 3.5;stroke-linecap:round}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <rect width="346" height="1384" rx="18" fill="url(#bg)"/>
+  <path d="M3 32V19a16 16 0 0 1 16-16H327a16 16 0 0 1 16 16V32Z" fill="#161b22"/>
+  <path d="M3 32H343" stroke="#262d37"/>
+  <g fill="#8b949e"><circle cx="24" cy="17.5" r="4.5" fill="#58a6ff" opacity=".88"/><circle cx="42" cy="17.5" r="4.5" opacity=".7"/><circle cx="60" cy="17.5" r="4.5" opacity=".78"/></g>
+  <text x="191" y="21" font-size="9.8" fill="#8b949e" text-anchor="middle" textLength="117.6">~  %  ./skills --all</text>
+  <rect x="254.8" y="11.5" width="6" height="12" fill="#58a6ff"/>
+  <text x="16" y="62" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="75.6">Languages:</text>
+  <rect class="chip" x="16" y="73" width="45.5" height="29" rx="8"/><use href="#c" x="24" y="79.8" width="15.5" height="15.5"/><text x="45.5" y="91.6" font-size="11.6" fill="#dbe2ea" textLength="7">C</text>
+  <rect class="chip" x="67.5" y="73" width="108.1" height="29" rx="8"/><use href="#embedded-c" x="75.5" y="79.8" width="15.5" height="15.5"/><text x="97" y="91.6" font-size="11.6" fill="#dbe2ea" textLength="69.6">Embedded C</text>
+  <rect class="chip" x="181.6" y="73" width="59.4" height="29" rx="8"/><use href="#cplusplus" x="189.6" y="79.8" width="15.5" height="15.5"/><text x="211.1" y="91.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">C++</text>
+  <rect class="chip" x="16" y="109" width="80.1" height="29" rx="8"/><use href="#python" x="24" y="115.8" width="15.3" height="15.5"/><text x="45.3" y="127.6" font-size="11.6" fill="#dbe2ea" textLength="41.8">Python</text>
+  <rect class="chip" x="102.1" y="109" width="94.2" height="29" rx="8"/><use href="#assembly" x="110.1" y="115.8" width="15.5" height="15.5"/><text x="131.6" y="127.6" font-size="11.6" fill="#dbe2ea" textLength="55.7">Assembly</text>
+  <rect class="chip" x="202.3" y="109" width="66.3" height="29" rx="8"/><use href="#bash" x="210.3" y="115.8" width="15.5" height="15.5"/><text x="231.8" y="127.6" font-size="11.6" fill="#dbe2ea" textLength="27.8">Bash</text>
+  <rect class="chip" x="16" y="145" width="81.4" height="29" rx="8"/><use href="#verilog" x="24" y="151.8" width="9.7" height="15.5"/><text x="39.7" y="163.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">Verilog</text>
+  <rect class="chip" x="103.4" y="145" width="81.8" height="29" rx="8"/><use href="#matlab" x="111.4" y="151.8" width="17.1" height="15.5"/><text x="134.5" y="163.6" font-size="11.6" fill="#dbe2ea" textLength="41.8">MATLAB</text>
+  <path class="rl" d="M16 187H330"/>
+  <text x="16" y="210" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="90.7">MCUs &amp; RTOS:</text>
+  <rect class="chip" x="16" y="221" width="78.7" height="29" rx="8"/><use href="#st" x="24" y="229.9" width="20.9" height="11.1"/><text x="50.9" y="239.6" font-size="11.6" fill="#dbe2ea" textLength="34.8">STM32</text>
+  <rect class="chip" x="100.7" y="221" width="127.4" height="29" rx="8"/><use href="#arm" x="108.7" y="232.3" width="20.9" height="6.4"/><text x="135.7" y="239.6" font-size="11.6" fill="#dbe2ea" textLength="83.5">ARM Cortex-M</text>
+  <rect class="chip" x="16" y="257" width="59.4" height="29" rx="8"/><use href="#avr" x="24" y="263.8" width="15.5" height="15.5"/><text x="45.5" y="275.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">AVR</text>
+  <rect class="chip" x="81.4" y="257" width="94.2" height="29" rx="8"/><use href="#atmega" x="89.4" y="263.8" width="15.5" height="15.5"/><text x="110.9" y="275.6" font-size="11.6" fill="#dbe2ea" textLength="55.7">ATmega32</text>
+  <rect class="chip" x="181.6" y="257" width="59.4" height="29" rx="8"/><use href="#pic" x="189.6" y="263.8" width="15.5" height="15.5"/><text x="211.1" y="275.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">PIC</text>
+  <rect class="chip" x="16" y="293" width="73.3" height="29" rx="8"/><use href="#espressif" x="24" y="299.8" width="15.5" height="15.5"/><text x="45.5" y="311.6" font-size="11.6" fill="#dbe2ea" textLength="34.8">ESP32</text>
+  <rect class="chip" x="95.3" y="293" width="94.2" height="29" rx="8"/><use href="#freertos" x="103.3" y="299.8" width="15.5" height="15.5"/><text x="124.8" y="311.6" font-size="11.6" fill="#dbe2ea" textLength="55.7">FreeRTOS</text>
+  <path class="rl" d="M16 335H330"/>
+  <text x="16" y="358" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="83.2">Automotive:</text>
+  <rect class="chip" x="16" y="369" width="87.2" height="29" rx="8"/><use href="#autosar" x="24" y="375.8" width="15.5" height="15.5"/><text x="45.5" y="387.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">AUTOSAR</text>
+  <rect class="chip" x="109.2" y="369" width="59.4" height="29" rx="8"/><use href="#can" x="117.2" y="375.8" width="15.5" height="15.5"/><text x="138.7" y="387.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">CAN</text>
+  <rect class="chip" x="16" y="405" width="59.4" height="29" rx="8"/><use href="#lin" x="24" y="411.8" width="15.5" height="15.5"/><text x="45.5" y="423.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">LIN</text>
+  <rect class="chip" x="81.4" y="405" width="108.1" height="29" rx="8"/><use href="#v2x" x="89.4" y="411.8" width="15.5" height="15.5"/><text x="110.9" y="423.6" font-size="11.6" fill="#dbe2ea" textLength="69.6">DSRC / V2X</text>
+  <path class="rl" d="M16 447H330"/>
+  <text x="16" y="470" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="83.2">Interfaces:</text>
+  <rect class="chip" x="16" y="481" width="66.3" height="29" rx="8"/><use href="#uart" x="24" y="487.8" width="15.5" height="15.5"/><text x="45.5" y="499.6" font-size="11.6" fill="#dbe2ea" textLength="27.8">UART</text>
+  <rect class="chip" x="88.3" y="481" width="59.4" height="29" rx="8"/><use href="#spi" x="96.3" y="487.8" width="15.5" height="15.5"/><text x="117.8" y="499.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">SPI</text>
+  <rect class="chip" x="153.7" y="481" width="59.4" height="29" rx="8"/><use href="#i2c" x="161.7" y="487.8" width="15.5" height="15.5"/><text x="183.2" y="499.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">I2C</text>
+  <rect class="chip" x="219.1" y="481" width="94.2" height="29" rx="8"/><use href="#ethernet" x="227.1" y="487.8" width="15.5" height="15.5"/><text x="248.6" y="499.6" font-size="11.6" fill="#dbe2ea" textLength="55.7">Ethernet</text>
+  <path class="rl" d="M16 523H330"/>
+  <text x="16" y="546" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="83.2">PCB Design:</text>
+  <rect class="chip" x="16" y="557" width="72.2" height="29" rx="8"/><use href="#kicad" x="24" y="563.8" width="14.4" height="15.5"/><text x="44.4" y="575.6" font-size="11.6" fill="#dbe2ea" textLength="34.8">KiCad</text>
+  <rect class="chip" x="94.2" y="557" width="156.8" height="29" rx="8"/><use href="#schematic" x="102.2" y="563.8" width="15.5" height="15.5"/><text x="123.7" y="575.6" font-size="11.6" fill="#dbe2ea" textLength="118.3">Schematic Capture</text>
+  <rect class="chip" x="16" y="593" width="177.7" height="29" rx="8"/><use href="#pcb" x="24" y="599.8" width="15.5" height="15.5"/><text x="45.5" y="611.6" font-size="11.6" fill="#dbe2ea" textLength="139.2">PCB Layout &amp; Routing</text>
+  <rect class="chip" x="16" y="629" width="170.7" height="29" rx="8"/><use href="#component" x="24" y="635.8" width="15.5" height="15.5"/><text x="45.5" y="647.6" font-size="11.6" fill="#dbe2ea" textLength="132.2">Component Selection</text>
+  <rect class="chip" x="192.7" y="629" width="101.1" height="29" rx="8"/><use href="#erc" x="200.7" y="635.8" width="15.5" height="15.5"/><text x="222.2" y="647.6" font-size="11.6" fill="#dbe2ea" textLength="62.6">ERC / DRC</text>
+  <rect class="chip" x="16" y="665" width="177.7" height="29" rx="8"/><use href="#gerber" x="24" y="671.8" width="15.5" height="15.5"/><text x="45.5" y="683.6" font-size="11.6" fill="#dbe2ea" textLength="139.2">Gerber / Drill / BOM</text>
+  <rect class="chip" x="199.7" y="665" width="92.6" height="29" rx="8"/><use href="#proteus" x="207.7" y="672.2" width="20.9" height="14.7"/><text x="234.6" y="683.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">Proteus</text>
+  <path class="rl" d="M16 707H330"/>
+  <text x="16" y="730" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="113.4">Embedded Linux:</text>
+  <rect class="chip" x="16" y="741" width="122" height="29" rx="8"/><use href="#linux" x="24" y="747.8" width="15.5" height="15.5"/><text x="45.5" y="759.6" font-size="11.6" fill="#dbe2ea" textLength="83.5">Linux Kernel</text>
+  <rect class="chip" x="144" y="741" width="135.9" height="29" rx="8"/><use href="#driver" x="152" y="747.8" width="15.5" height="15.5"/><text x="173.5" y="759.6" font-size="11.6" fill="#dbe2ea" textLength="97.4">Device Drivers</text>
+  <rect class="chip" x="16" y="777" width="73.3" height="29" rx="8"/><use href="#yocto" x="24" y="783.8" width="15.5" height="15.5"/><text x="45.5" y="795.6" font-size="11.6" fill="#dbe2ea" textLength="34.8">Yocto</text>
+  <rect class="chip" x="95.3" y="777" width="101.1" height="29" rx="8"/><use href="#buildroot" x="103.3" y="783.8" width="15.5" height="15.5"/><text x="124.8" y="795.6" font-size="11.6" fill="#dbe2ea" textLength="62.6">Buildroot</text>
+  <rect class="chip" x="202.4" y="777" width="66.3" height="29" rx="8"/><use href="#qemu" x="210.4" y="783.8" width="15.5" height="15.5"/><text x="231.9" y="795.6" font-size="11.6" fill="#dbe2ea" textLength="27.8">QEMU</text>
+  <rect class="chip" x="16" y="813" width="87.2" height="29" rx="8"/><use href="#service" x="24" y="819.8" width="15.5" height="15.5"/><text x="45.5" y="831.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">systemd</text>
+  <rect class="chip" x="109.2" y="813" width="118.9" height="29" rx="8"/><use href="#raspberrypi" x="117.2" y="819.8" width="12.4" height="15.5"/><text x="135.6" y="831.6" font-size="11.6" fill="#dbe2ea" textLength="83.5">Raspberry Pi</text>
+  <path class="rl" d="M16 855H330"/>
+  <text x="16" y="878" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="75.6">Toolchain:</text>
+  <rect class="chip" x="16" y="889" width="59.4" height="29" rx="8"/><use href="#gnu" x="24" y="895.8" width="15.5" height="15.5"/><text x="45.5" y="907.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">GNU</text>
+  <rect class="chip" x="81.4" y="889" width="59.4" height="29" rx="8"/><use href="#gcc" x="89.4" y="895.8" width="15.5" height="15.5"/><text x="110.9" y="907.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">GCC</text>
+  <rect class="chip" x="146.8" y="889" width="162.2" height="29" rx="8"/><use href="#arm" x="154.8" y="900.3" width="20.9" height="6.4"/><text x="181.7" y="907.6" font-size="11.6" fill="#dbe2ea" textLength="118.3">arm-none-eabi-gcc</text>
+  <rect class="chip" x="16" y="925" width="87.2" height="29" rx="8"/><use href="#gcc" x="24" y="931.8" width="15.5" height="15.5"/><text x="45.5" y="943.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">avr-gcc</text>
+  <rect class="chip" x="109.2" y="925" width="59.4" height="29" rx="8"/><use href="#compiler" x="117.2" y="931.8" width="15.5" height="15.5"/><text x="138.7" y="943.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">XC8</text>
+  <rect class="chip" x="174.6" y="925" width="59.4" height="29" rx="8"/><use href="#gdb" x="182.6" y="931.8" width="15.5" height="15.5"/><text x="204.1" y="943.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">GDB</text>
+  <rect class="chip" x="240" y="925" width="66.3" height="29" rx="8"/><use href="#make" x="248" y="931.8" width="15.5" height="15.5"/><text x="269.5" y="943.6" font-size="11.6" fill="#dbe2ea" textLength="27.8">Make</text>
+  <path class="rl" d="M16 967H330"/>
+  <text x="16" y="990" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="37.8">IDEs:</text>
+  <rect class="chip" x="16" y="1001" width="122" height="29" rx="8"/><use href="#cubeide" x="24" y="1007.8" width="15.5" height="15.5"/><text x="45.5" y="1019.6" font-size="11.6" fill="#dbe2ea" textLength="83.5">STM32CubeIDE</text>
+  <rect class="chip" x="144" y="1001" width="87.2" height="29" rx="8"/><use href="#mplab" x="152" y="1007.8" width="15.5" height="15.5"/><text x="173.5" y="1019.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">MPLAB X</text>
+  <rect class="chip" x="16" y="1037" width="122" height="29" rx="8"/><use href="#atmel" x="24" y="1043.8" width="15.5" height="15.5"/><text x="45.5" y="1055.6" font-size="11.6" fill="#dbe2ea" textLength="83.5">Atmel Studio</text>
+  <rect class="chip" x="144" y="1037" width="122" height="29" rx="8"/><use href="#keil" x="152" y="1043.8" width="15.5" height="15.5"/><text x="173.5" y="1055.6" font-size="11.6" fill="#dbe2ea" textLength="83.5">Keil µVision</text>
+  <rect class="chip" x="16" y="1073" width="87.2" height="29" rx="8"/><use href="#vscode" x="24" y="1079.8" width="15.5" height="15.5"/><text x="45.5" y="1091.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">VS Code</text>
+  <rect class="chip" x="109.2" y="1073" width="87.2" height="29" rx="8"/><use href="#eclipse" x="117.2" y="1079.8" width="15.5" height="15.5"/><text x="138.7" y="1091.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">Eclipse</text>
+  <path class="rl" d="M16 1115H330"/>
+  <text x="16" y="1138" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="98.3">Debug &amp; Test:</text>
+  <rect class="chip" x="16" y="1149" width="108.1" height="29" rx="8"/><use href="#jtag" x="24" y="1155.8" width="15.5" height="15.5"/><text x="45.5" y="1167.6" font-size="11.6" fill="#dbe2ea" textLength="69.6">JTAG / SWD</text>
+  <rect class="chip" x="130.1" y="1149" width="135.9" height="29" rx="8"/><use href="#logic" x="138.1" y="1155.8" width="15.5" height="15.5"/><text x="159.6" y="1167.6" font-size="11.6" fill="#dbe2ea" textLength="97.4">Logic Analyzer</text>
+  <rect class="chip" x="16" y="1185" width="122" height="29" rx="8"/><use href="#scope" x="24" y="1191.8" width="15.5" height="15.5"/><text x="45.5" y="1203.6" font-size="11.6" fill="#dbe2ea" textLength="83.5">Oscilloscope</text>
+  <rect class="chip" x="144" y="1185" width="122" height="29" rx="8"/><use href="#test" x="152" y="1191.8" width="15.5" height="15.5"/><text x="173.5" y="1203.6" font-size="11.6" fill="#dbe2ea" textLength="83.5">Unit Testing</text>
+  <path class="rl" d="M16 1227H330"/>
+  <text x="16" y="1250" font-size="12.6" fill="#58a6ff" font-weight="600" textLength="90.7">OS &amp; DevOps:</text>
+  <rect class="chip" x="16" y="1261" width="73.3" height="29" rx="8"/><use href="#linux" x="24" y="1267.8" width="15.5" height="15.5"/><text x="45.5" y="1279.6" font-size="11.6" fill="#dbe2ea" textLength="34.8">Linux</text>
+  <rect class="chip" x="95.3" y="1261" width="80.3" height="29" rx="8"/><use href="#fedora" x="103.3" y="1267.8" width="15.5" height="15.5"/><text x="124.8" y="1279.6" font-size="11.6" fill="#dbe2ea" textLength="41.8">Fedora</text>
+  <rect class="chip" x="181.6" y="1261" width="80.3" height="29" rx="8"/><use href="#ubuntu" x="189.6" y="1267.8" width="15.5" height="15.5"/><text x="211.1" y="1279.6" font-size="11.6" fill="#dbe2ea" textLength="41.8">Ubuntu</text>
+  <rect class="chip" x="16" y="1297" width="64.8" height="29" rx="8"/><use href="#zsh" x="24" y="1305.4" width="20.9" height="12.2"/><text x="50.9" y="1315.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">zsh</text>
+  <rect class="chip" x="86.8" y="1297" width="59.4" height="29" rx="8"/><use href="#git" x="94.8" y="1303.8" width="15.5" height="15.5"/><text x="116.3" y="1315.6" font-size="11.6" fill="#dbe2ea" textLength="20.9">Git</text>
+  <rect class="chip" x="152.2" y="1297" width="80.3" height="29" rx="8"/><use href="#github" x="160.2" y="1303.8" width="15.5" height="15.5"/><text x="181.7" y="1315.6" font-size="11.6" fill="#dbe2ea" textLength="41.8">GitHub</text>
+  <rect class="chip" x="238.4" y="1297" width="85.7" height="29" rx="8"/><use href="#docker" x="246.4" y="1305.4" width="20.9" height="12.2"/><text x="273.4" y="1315.6" font-size="11.6" fill="#dbe2ea" textLength="41.8">Docker</text>
+  <rect class="chip" x="16" y="1333" width="87.2" height="29" rx="8"/><use href="#ansible" x="24" y="1339.8" width="15.5" height="15.5"/><text x="45.5" y="1351.6" font-size="11.6" fill="#dbe2ea" textLength="48.7">Ansible</text>
+  <rect class="chip" x="109.2" y="1333" width="99.6" height="29" rx="8"/><use href="#markdown" x="117.2" y="1341.1" width="20.9" height="12.9"/><text x="144.1" y="1351.6" font-size="11.6" fill="#dbe2ea" textLength="55.7">Markdown</text>
+  <rect x="3" y="3" width="340" height="1378" rx="16" fill="none" stroke="url(#edge)" stroke-width="2" opacity=".76"/>
 </svg>
