@@ -180,34 +180,6 @@ and a Raspberry Pi handles the pedestrian camera, the traffic light and a live d
   <picture><img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/divider.svg?v=a80ccd500d" width="900" height="30" alt="" /></picture>
 </p>
 
-## <picture><img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/icons/pen.svg?v=89d1236162" width="24" height="24" align="absmiddle" alt="" /></picture> Latest from the Blog
-
-<!-- posts:start -->
-<table>
-  <tr>
-    <td width="900"><a href="https://shinux.vercel.app/articles/rewriting-my-whatsapp-client-on-chromium"><b>whatsapp-desktop — WhatsApp for Linux, on Chromium</b></a><br /><code>28 Aug 2026</code> <sub>A desktop client for WhatsApp Web built on Electron and Chromium: voice and video calls with screen sharing, lives in the…</sub></td>
-  </tr>
-  <tr>
-    <td width="900"><a href="https://shinux.vercel.app/articles/a-whatsapp-client-for-linux"><b>whatsapp — a WhatsApp Client for Linux in C and GTK4</b></a><br /><code>26 Aug 2026</code> <sub>128 KB of C against GTK4 and WebKitGTK, pointed at web.whatsapp.com: in the tray, in your desktop's font, one notification…</sub></td>
-  </tr>
-  <tr>
-    <td width="900"><a href="https://shinux.vercel.app/articles/shinux-package-repository"><b>Install My Tools with One Command — The shinux-repo Repository</b></a><br /><code>19 Aug 2026</code> <sub>A signed dnf and apt repository plus native Arch packages you can use to install my command-line tools — and a WhatsApp…</sub></td>
-  </tr>
-  <tr>
-    <td width="900"><a href="https://shinux.vercel.app/articles/upgrade-vs-full-upgrade-in-debian"><b>apt upgrade vs apt full-upgrade</b></a><br /><code>13 Jul 2026</code> <sub>The dependency-handling difference between a safe upgrade and an aggressive one, with a worked example.</sub></td>
-  </tr>
-  <tr>
-    <td width="900"><a href="https://shinux.vercel.app/articles/apt-vs-apt-get-in-debian"><b>apt vs apt-get: What's the Difference?</b></a><br /><code>11 Jul 2026</code> <sub>Where apt comes from, how it differs from apt-get and apt-cache, and which one to reach for.</sub></td>
-  </tr>
-</table>
-<!-- posts:end -->
-
-I write <a href="https://shinux.vercel.app"><b>shinux</b></a> in English and Arabic: Embedded Linux, RTOS internals and everyday Linux.
-
-<p align="center">
-  <picture><img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/divider.svg?v=a80ccd500d" width="900" height="30" alt="" /></picture>
-</p>
-
 <p align="center">
   <picture>
     <source media="(max-width: 680px), (min-width: 768px) and (max-width: 860px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/footer-mobile.svg?v=a17436fa8a" width="440">

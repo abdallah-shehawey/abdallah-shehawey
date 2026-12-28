@@ -1,7 +1,6 @@
 name: Refresh
 
-# Every morning: redraw the activity capture and the instrument cluster, and list a new
-# blog post if I published one.
+# Every morning: redraw the activity capture and the instrument cluster.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -41,11 +40,3 @@ jobs:
           commit=$(git commit-tree "$(git write-tree --prefix=output/)" -m "chore: refresh the daily pictures")
           git reset --quiet
           git push --force origin "$commit:refs/heads/output"
-
-      - name: List new blog posts
-        run: |
-          python3 assets/update-posts.py
-          if ! git diff --quiet README.md; then
-            git commit --quiet --message "docs(readme): list new blog posts" README.md
-            git push origin HEAD:main
-          fi
