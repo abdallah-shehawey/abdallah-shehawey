@@ -126,7 +126,7 @@ CAREER = [
     dict(branch="training", when="2024-03 .. 2024-07", kind="course", title="NTI", note="Embedded Software Programming, AVR"),
     dict(branch="training", when="2023-07 .. 2024-01", kind="diploma", title="Embedded Systems Diploma", note="C, AVR and RTOS basics, 230 hours"),
     dict(branch="university", when="2022-10", kind="major", title="Electronics & Communication", note="my department after the prep year"),
-    dict(branch="main", when="2021-10", kind="university", title="Initial commit", note="Al-Azhar Engineering, preparatory year"),
+    dict(branch="main", when="2021-10", kind="university", title="Initial commit", note="Faculty of Engineering, Al-Azhar University"),
 ]
 
 # The blog list in README.md: where the posts come from, and how many to show.
