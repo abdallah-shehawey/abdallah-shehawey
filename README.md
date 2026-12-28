@@ -120,26 +120,16 @@ and a Raspberry Pi handles the pedestrian camera, the traffic light and a live d
 </p>
 
 <details>
-<summary><b>The same skills as text</b></summary>
+<summary><b>The same skills as a plain list</b></summary>
 <br />
-
-<!-- skills:start -->
-
-| Group | Skills |
-| --- | --- |
-| **Languages** | C, Embedded C, C++, Python, Assembly, Bash, Verilog, MATLAB |
-| **MCUs & RTOS** | STM32, ARM Cortex-M, AVR, ATmega32, PIC, ESP32, FreeRTOS |
-| **Automotive** | AUTOSAR, CAN, LIN, DSRC / V2X |
-| **Interfaces** | UART, SPI, I2C, Ethernet |
-| **PCB Design** | KiCad, Schematic Capture, PCB Layout & Routing, Component Selection, ERC / DRC, Gerber / Drill / BOM, Proteus |
-| **Embedded Linux** | Linux Kernel, Device Drivers, Yocto, Buildroot, QEMU, systemd, Raspberry Pi |
-| **Toolchain** | GNU, GCC, arm-none-eabi-gcc, avr-gcc, XC8, GDB, Make |
-| **IDEs** | STM32CubeIDE, MPLAB X, Atmel Studio, Keil µVision, VS Code, Eclipse |
-| **Debug & Test** | JTAG / SWD, Logic Analyzer, Oscilloscope, Unit Testing |
-| **OS & DevOps** | Linux, Fedora, Ubuntu, zsh, Git, GitHub, Docker, Ansible, Markdown |
-
-<!-- skills:end -->
-
+<p align="center">
+  <picture>
+    <source media="(max-width: 540px), (min-width: 768px) and (max-width: 860px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/skills-mobile.svg?v=81201d9f3d">
+    <source media="(max-width: 1200px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/skills-medium.svg?v=48c6717f15">
+    <source media="(min-width: 1298px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/skills.svg?v=0a8317f557" width="846" height="649">
+    <img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/skills.svg?v=0a8317f557" width="900" alt="Skills and tools. Languages: C, Embedded C, C++, Python, Assembly, Bash, Verilog, MATLAB. MCUs &amp; RTOS: STM32, ARM Cortex-M, AVR, ATmega32, PIC, ESP32, FreeRTOS. Automotive: AUTOSAR, CAN, LIN, DSRC / V2X. Interfaces: UART, SPI, I2C, Ethernet. PCB Design: KiCad, Schematic Capture, PCB Layout &amp; Routing, Component Selection, ERC / DRC, Gerber / Drill / BOM, Proteus. Embedded Linux: Linux Kernel, Device Drivers, Yocto, Buildroot, QEMU, systemd, Raspberry Pi. Toolchain: GNU, GCC, arm-none-eabi-gcc, avr-gcc, XC8, GDB, Make. IDEs: STM32CubeIDE, MPLAB X, Atmel Studio, Keil µVision, VS Code, Eclipse. Debug &amp; Test: JTAG / SWD, Logic Analyzer, Oscilloscope, Unit Testing. OS &amp; DevOps: Linux, Fedora, Ubuntu, zsh, Git, GitHub, Docker, Ansible, Markdown." />
+  </picture>
+</p>
 </details>
 
 <p align="center">
