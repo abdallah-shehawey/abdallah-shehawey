@@ -10,9 +10,9 @@ art and composes it with a profile panel into one self-contained SVG.
 Two things here are deliberate and easy to break:
 
 * GitHub serves this inside an <img>, so the cost that matters is raster, not
-  page layout: every animation frame redraws the whole image. See art_svg and
-  the per-layout `scanlines` / `art_bands` switches -- the phone card pays for
-  its own smoothness, the desktop one keeps the full texture.
+  page layout: every animation frame redraws the whole image. So everything that
+  moves shares one clock of FPS frames a second, and nothing on the card is dear
+  to draw. See art_svg for what the portrait used to cost.
 * The photo is a full scene — a person on stone steps in front of a wooden
   door. Mapping luminance straight onto a ramp turns that into noise, because
   the background carries as much contrast as the subject. So the subject is
@@ -21,18 +21,18 @@ Two things here are deliberate and easy to break:
   step the graduation project is parked on, which is drawn in full — see STEP.
 """
 
-import hashlib
+import base64
+import io
 import os
-import re
 from xml.sax.saxutils import escape
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+from kit import HERE, save
+
 PHOTO = os.path.join(HERE, "portrait.jpg")
-OUT = os.path.join(HERE, "banner.svg")
-README = os.path.join(HERE, os.pardir, "README.md")
+FPS = 20                           # frames a second for everything that moves
 
 # --------------------------------------------------------------------- art
 # Ramp ordered by measured ink coverage of each glyph, not by guesswork —
@@ -195,7 +195,7 @@ MONO = ("ui-monospace,'SF Mono','JetBrains Mono','Fira Code',"
 # monospace are unreadable.
 DESKTOP = dict(
     out="banner.svg", W=900, H=556, bar_h=34, foot_y=516, foot_text=540,
-    cols=84, rows=82, scanlines=True, art_bands=1, glyph_x=True,
+    cols=84, rows=82, scanlines=True, bitmap=2,
     art=(28.0, 76.0, 316.0, 409.0),
     pa=(14, 46, 344, 454), pb=(370, 46, 516, 454),
     kx=394, lx0=478, lx1=530, vx=538, line=20.0, start=104.0, rule_x2=874,
@@ -204,7 +204,7 @@ DESKTOP = dict(
 )
 MOBILE = dict(
     out="banner-mobile.svg", W=440, H=940, bar_h=30, foot_y=898, foot_text=920,
-    cols=84, rows=82, scanlines=False, art_bands=8, glyph_x=False,
+    cols=84, rows=82, scanlines=False, art_bands=8,
     art=(64.0, 70.0, 312.0, 404.0),
     pa=(10, 40, 420, 448), pb=(10, 500, 420, 386),
     kx=30, lx0=112, lx1=148, vx=156, line=17.0, start=544.0, rule_x2=412,
@@ -213,47 +213,70 @@ MOBILE = dict(
 )
 
 
-INK = ((0xf0, 0xf6, 0xfc), (0x79, 0xc0, 0xff))   # art gradient, top-left -> bottom-right
+INK = ((0xf0, 0xf6, 0xfc), (0x79, 0xc0, 0xff))   # art gradient, left -> right
+FACES = ("FiraCode-Regular.ttf", "DejaVuSansMono.ttf", "Menlo.ttc", "consola.ttf")
+
+
+def art_bitmap(art, L):
+    """The ASCII grid drawn once into a small WebP, `bitmap` pixels per unit.
+
+    As text it was 4581 glyphs with an x of their own, the only form that survives a
+    browser forcing its own font on the document. Re-drawing them for every frame of the
+    scanner sweep kept three processor cores busy for as long as the top of the page was
+    on screen. A picture of the same glyphs costs next to nothing to copy, and a forced
+    font cannot touch it.
+    """
+    ax, ay, aw, ah = L["art"]
+    k, over = L["bitmap"], 3                    # draw it `over` times too big, then average
+    cw, ch, px = aw / L["cols"], ah / L["rows"], k * over
+    for face in FACES:
+        try:
+            font = ImageFont.truetype(face, ch * 0.96 * px)
+            break
+        except OSError:
+            continue
+    else:
+        raise SystemExit(f"no monospace font found, install one of: {', '.join(FACES)}")
+
+    size = round((aw + 2) * k), round((ah + 2) * k)     # one unit of air on every side
+    ink = Image.new("L", (size[0] * over, size[1] * over), 0)
+    pen = ImageDraw.Draw(ink)
+    tint = np.zeros((size[1], size[0], 3), np.float32) + INK[0]
+    for r, line in enumerate(art):
+        cells = [c for c, glyph in enumerate(line) if glyph != " "]
+        if not cells:
+            continue
+        for c in cells:
+            pen.text(((1 + c * cw) * px, (1 + (r + 0.82) * ch) * px), line[c],
+                     font=font, fill=255, anchor="ls")
+        # white to blue along each row, from its first glyph to its last
+        x0, x1 = (1 + cells[0] * cw) * k, (1 + (cells[-1] + 1) * cw) * k
+        t = 0.25 + 0.5 * np.clip((np.arange(size[0]) - x0) / (x1 - x0), 0, 1)[:, None]
+        top, end = round((1 + r * ch) * k), round((1 + (r + 1) * ch) * k)
+        tint[top:end] = np.array(INK[0]) * (1 - t) + np.array(INK[1]) * t
+    # Browsers draw small light text a little bolder than plain averaging does.
+    alpha = (np.asarray(ink.resize(size, Image.BOX), np.float32) / 255) ** 0.85
+    alpha = np.round(alpha * 15) * 17           # 16 levels are plenty, and pack smaller
+    out = io.BytesIO()
+    Image.fromarray(np.dstack([tint, alpha]).round().astype(np.uint8)).save(
+        out, "WEBP", quality=60, alpha_quality=100, method=6)
+    return (f'<image x="{ax - 1:g}" y="{ay - 1:g}" width="{aw + 2:g}" height="{ah + 2:g}" '
+            f'href="data:image/webp;base64,{base64.b64encode(out.getvalue()).decode()}"/>')
 
 
 def art_svg(art, L):
     """The ASCII grid. Two ways of writing it, and the layout picks.
 
-    `glyph_x` gives every glyph its own absolute x and drops the spaces. It is
-    the only form that is completely immune to whatever font the reader's
-    browser forces on the document -- the grid cannot drift, because nothing
-    about it comes from the font. It is also by far the most expensive thing
-    to rasterise, and GitHub serves this inside an <img>, where the scanner
-    sweep redraws the whole image every frame: 5033ms of raster per 3s against
-    893ms, measured on a phone profile at 4x CPU throttle and dpr3.
-
-    So the desktop card keeps it -- a laptop can afford it, and the owner
-    browses with a forced font -- and the phone card takes one run per row
-    instead, with the cell width coming from letter-spacing. That lands on the
-    same grid for any face with the usual 0.6em advance and drifts only a few
-    percent for one that does not.
-
-    textLength would pin the width exactly and was tried both ways, but each
-    mode is worse than either of these: lengthAdjust="spacing" places every
-    glyph by hand for 2438ms, and "spacingAndGlyphs" scales the run, which
-    welds runs of = and / into solid rules and smears the portrait.
+    The desktop card carries a bitmap, see above. The phone card is worth its text: it is
+    a sixth of the size, and at that scale a run per row is cheap to draw. Each run is
+    pinned to an exact width with textLength, so a face with a different advance is scaled
+    back onto the grid instead of drifting off it. lengthAdjust="spacingAndGlyphs" welds
+    runs of = and / into solid rules at 900px, which is why the desktop card cannot use it.
     """
     ax, ay, aw, ah = L["art"]
-    cols, rows = L["cols"], L["rows"]
-    cw, ch = aw / cols, ah / rows
-    fs = round(ch * 0.96, 2)
-
-    if L.get("glyph_x"):
-        out = []
-        for r, line in enumerate(art):
-            xs = [f"{round(ax + c * cw, 2):g}"
-                  for c, ch_ in enumerate(line) if ch_ != " "]
-            glyphs = line.replace(" ", "")
-            if not glyphs:
-                continue
-            out.append(f'<text x="{" ".join(xs)}" '
-                       f'y="{round(ay + (r + 0.82) * ch, 2):g}">{escape(glyphs)}</text>')
-        return '<g class="art">\n      ' + "\n      ".join(out) + "\n    </g>", fs, None
+    cw, ch = aw / L["cols"], ah / L["rows"]
+    if L.get("bitmap"):
+        return art_bitmap(art, L), 0
 
     runs = []
     for r, line in enumerate(art):
@@ -267,23 +290,17 @@ def art_svg(art, L):
             f'textLength="{len(run) * cw:.2f}" lengthAdjust="spacingAndGlyphs" '
             f'xml:space="preserve">{escape(run)}</tspan>')
 
-    bands = L.get("art_bands", 1)
-    if bands <= 1:
-        body = ['<text class="art">\n      ' + "\n      ".join(runs) + "\n    </text>"]
-    else:
-        # A gradient across five thousand glyphs costs 885ms of raster per 3s
-        # where flat fills cost 776ms. Bands read identically at this size.
-        body = []
-        for i in range(bands):
-            chunk = runs[i * len(runs) // bands:(i + 1) * len(runs) // bands]
-            if not chunk:
-                continue
+    # A gradient across five thousand glyphs costs more raster than flat fills do, and
+    # bands of flat colour read identically at this size.
+    body, bands = [], L["art_bands"]
+    for i in range(bands):
+        chunk = runs[i * len(runs) // bands:(i + 1) * len(runs) // bands]
+        if chunk:
             t = (i + 0.5) / bands
-            col = "#%02x%02x%02x" % tuple(round(a + (b - a) * t)
-                                          for a, b in zip(*INK))
+            col = "#%02x%02x%02x" % tuple(round(a + (b - a) * t) for a, b in zip(*INK))
             body.append(f'<text class="art" fill="{col}">\n      '
                         + "\n      ".join(chunk) + "\n    </text>")
-    return "\n    ".join(body), fs, None
+    return "\n    ".join(body), round(ch * 0.96, 2)
 
 
 def info_svg(L):
@@ -315,24 +332,27 @@ def info_svg(L):
 
 def render(L, art):
     W, H, BAR = L["W"], L["H"], L["bar_h"]
-    ART, FS, LS = art_svg(art, L)
+    ART, FS = art_svg(art, L)
     PANEL, _ = info_svg(L)
     f = L["fs"]
     pax, pay, paw, pah = L["pa"]
     pbx, pby, pbw, pbh = L["pb"]
     hx, hy = pax + paw / 2, pay + pah / 2          # portrait panel centre
 
-    # A pattern tiled over the whole card is the single most expensive thing
-    # to re-raster, and at phone scale its 4px pitch is invisible anyway:
-    # dropping it took the phone card from 1292ms of raster per 3s to 851ms.
-    scanlines = L.get("scanlines", True)
-    SCANLINE_DEF = ('<pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">\n'
-                    '      <rect width="4" height="1" fill="#58a6ff" opacity="0.052"/>\n'
-                    '    </pattern>\n') if scanlines else ""
-    SCANLINES = (f'<rect width="{W}" height="{H}" rx="18" fill="url(#scanlines)"/>\n'
-                 ) if scanlines else ""
-    ART_FILL = "fill: url(#ink); " if L.get("art_bands", 1) <= 1 else ""
-    ART_LS = "" if LS is None else f"letter-spacing: {LS}px; "
+    # Plain lines, not patterns: a tiled pattern is slower to draw than what it repeats.
+    # At phone scale the 4px pitch is invisible, so the phone card goes without.
+    SCANLINES = ""
+    if L["scanlines"]:
+        rules = "".join(f"M3 {y + 0.5:g}H{W - 3}" for y in range(4, H - 3, 4))
+        SCANLINES = f'<path d="{rules}" stroke="#58a6ff" stroke-opacity="0.052"/>\n    '
+    gx = range(44 * (pax // 44 + 1), pax + paw, 44)
+    gy = range(44 * (pay // 44 + 1), pay + pah, 44)
+    GRID = (f'<path d="{"".join(f"M{x} {pay}v{pah}" for x in gx)}{"".join(f"M{pax} {y}h{paw}" for y in gy)}" '
+            f'stroke="#c9d1d9" stroke-width="0.65" opacity="0.085"/>\n    '
+            f'<path d="{"".join(f"M{x} {y}h0" for x in gx for y in gy)}" stroke="#58a6ff" '
+            f'stroke-width="2.4" stroke-linecap="round" opacity="0.13"/>')
+    ART_CSS = "" if L.get("bitmap") else f"\n    .art  {{ font-size: {FS}px; }}"
+    steps = lambda seconds: f"{seconds}s steps({round(seconds * FPS)}) infinite"
 
     live = ""
     if L["live_cx"] is not None:
@@ -353,9 +373,6 @@ def render(L, art):
       <stop offset="0.48" stop-color="#58a6ff"/>
       <stop offset="1" stop-color="#8b949e"/>
     </linearGradient>
-    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0f6fc"/><stop offset="1" stop-color="#79c0ff"/>
-    </linearGradient>
     <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#58a6ff" stop-opacity="0"/>
       <stop offset="0.5" stop-color="#58a6ff" stop-opacity="0.46"/>
@@ -366,19 +383,13 @@ def render(L, art):
       <stop offset="0.48" stop-color="#c9d1d9" stop-opacity="0.055"/>
       <stop offset="1" stop-color="#8b949e" stop-opacity="0"/>
     </radialGradient>
-    {SCANLINE_DEF}    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 44 0 H 0 V 44" fill="none" stroke="#c9d1d9" stroke-width="0.65" opacity="0.085"/>
-      <circle cx="0" cy="0" r="1.2" fill="#58a6ff" opacity="0.13"/>
-    </pattern>
     <clipPath id="card"><rect x="3" y="3" width="{W-6}" height="{H-6}" rx="16"/></clipPath>
-    <clipPath id="portrait"><rect x="{pax}" y="{pay}" width="{paw}" height="{pah}" rx="12"/></clipPath>
   </defs>
 
   <style>
     text {{ font-family: {MONO}; white-space: pre; }}
     .bar  {{ font-size: {f['bar']}px;  fill: #8b949e; }}
-    .lbl  {{ font-size: {f['lbl']}px;  fill: #6e7b8b; letter-spacing: 1.5px; }}
-    .art  {{ font-size: {FS}px; {ART_LS}{ART_FILL}}}
+    .lbl  {{ font-size: {f['lbl']}px;  fill: #6e7b8b; letter-spacing: 1.5px; }}{ART_CSS}
     .hd   {{ font-size: {f['hd']}px;   fill: #f0f6fc; font-weight: 600; }}
     .sc   {{ font-size: {f['sc']}px;   fill: #8b949e; letter-spacing: 0.6px; }}
     .k    {{ font-size: {f['kv']}px;   fill: #58a6ff; font-weight: 600; }}
@@ -399,22 +410,20 @@ def render(L, art):
     @keyframes pulse {{ 0%,100% {{ opacity: 1 }} 50% {{ opacity: 0.25 }} }}
 
     @media (prefers-reduced-motion: no-preference) {{
-      .motion-scan {{ animation: scan 8s linear infinite; }}
-      .orbit--fwd  {{ animation: spin 42s linear infinite; }}
-      .orbit--rev  {{ animation: rspin 34s linear infinite; }}
-      .blink       {{ animation: blink 1.15s steps(1) infinite; }}
-      .pulse       {{ animation: pulse 2.4s ease-in-out infinite; }}
+      .motion-scan {{ animation: scan {steps(8)}; }}
+      .orbit--fwd  {{ animation: spin {steps(42)}; }}
+      .orbit--rev  {{ animation: rspin {steps(34)}; }}
+      .blink       {{ animation: blink 1.2s steps(1) infinite; }}
+      .pulse       {{ animation: pulse 2.4s steps({round(1.2 * FPS)}) infinite; }}
     }}
     @media (prefers-reduced-motion: reduce) {{ .motion-scan {{ display: none; }} }}
   </style>
 
   <rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>
-  {SCANLINES}  <rect x="3" y="3" width="{W-6}" height="{BAR}" rx="16" fill="#161b22" fill-opacity="0.84"/>
+  <rect x="3" y="3" width="{W-6}" height="{BAR}" rx="16" fill="#161b22" fill-opacity="0.84"/>
 
   <g clip-path="url(#card)">
-    <g clip-path="url(#portrait)">
-      <rect x="{pax}" y="{pay}" width="{paw}" height="{pah}" fill="url(#grid)"/>
-    </g>
+    {SCANLINES}{GRID}
     <ellipse cx="{hx:g}" cy="{hy:g}" rx="{paw*0.49:g}" ry="{pah*0.48:g}" fill="url(#halo)"/>
     <ellipse class="orbit orbit--fwd" style="transform-origin:{hx:g}px {hy:g}px"
              cx="{hx:g}" cy="{hy:g}" rx="{paw*0.44:g}" ry="{pah*0.44:g}" fill="none"
@@ -628,52 +637,16 @@ def icon_svg(body):
 
 
 def main():
-    grids = {}
-    stamps = {}
+    grids, files = {}, {}
     for L in (DESKTOP, MOBILE):
         key = (L["cols"], L["rows"])
         if key not in grids:
             grids[key] = ascii_art(*key)
-        svg = render(L, grids[key])
-        path = os.path.join(HERE, L["out"])
-        with open(path, "w") as fh:
-            fh.write(svg)
-        stamps[L["out"]] = hashlib.sha256(svg.encode()).hexdigest()[:10]
-        print(f"wrote {L['out']}  ({len(svg)/1024:.1f} KB, {L['W']}x{L['H']})")
-
-    icons_dir = os.path.join(HERE, "icons")
-    os.makedirs(icons_dir, exist_ok=True)
-    for name, body in ICONS.items():
-        svg = icon_svg(body)
-        with open(os.path.join(icons_dir, f"{name}.svg"), "w") as fh:
-            fh.write(svg)
-        stamps[f"icons/{name}.svg"] = hashlib.sha256(svg.encode()).hexdigest()[:10]
-    print(f"wrote {len(ICONS)} icons in assets/icons/")
-
-    svg = divider_svg(DIVIDER)
-    with open(os.path.join(HERE, DIVIDER["out"]), "w") as fh:
-        fh.write(svg)
-    stamps[DIVIDER["out"]] = hashlib.sha256(svg.encode()).hexdigest()[:10]
-    print(f"wrote {DIVIDER['out']}  ({len(svg)/1024:.1f} KB, "
-          f"{DIVIDER['W']}x{DIVIDER['H']})")
-
-    for L in (FOOT_WIDE, FOOT_NARROW):
-        svg = footer_svg(L)
-        with open(os.path.join(HERE, L["out"]), "w") as fh:
-            fh.write(svg)
-        stamps[L["out"]] = hashlib.sha256(svg.encode()).hexdigest()[:10]
-        print(f"wrote {L['out']}  ({len(svg)/1024:.1f} KB, {L['W']}x{L['H']})")
-
-    # GitHub caches README images by URL, so a rewritten SVG keeps serving the
-    # old picture for hours. Stamp each reference with a hash of its file.
-    with open(README) as fh:
-        readme = fh.read()
-    for name, digest in stamps.items():
-        readme = re.sub(rf'(assets/{re.escape(name)})(\?v=[0-9a-f]+)?"',
-                        rf'\1?v={digest}"', readme)
-    with open(README, "w") as fh:
-        fh.write(readme)
-    print("stamped README:", ", ".join(f"{k}?v={v}" for k, v in stamps.items()))
+        files[L["out"]] = render(L, grids[key])
+    files.update({f"icons/{name}.svg": icon_svg(body) for name, body in ICONS.items()})
+    files[DIVIDER["out"]] = divider_svg(DIVIDER)
+    files.update({L["out"]: footer_svg(L) for L in (FOOT_WIDE, FOOT_NARROW)})
+    save(files)
 
 
 if __name__ == "__main__":

@@ -12,9 +12,6 @@
       <stop offset="0.48" stop-color="#58a6ff"/>
       <stop offset="1" stop-color="#8b949e"/>
     </linearGradient>
-    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0f6fc"/><stop offset="1" stop-color="#79c0ff"/>
-    </linearGradient>
     <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#58a6ff" stop-opacity="0"/>
       <stop offset="0.5" stop-color="#58a6ff" stop-opacity="0.46"/>
@@ -25,12 +22,7 @@
       <stop offset="0.48" stop-color="#c9d1d9" stop-opacity="0.055"/>
       <stop offset="1" stop-color="#8b949e" stop-opacity="0"/>
     </radialGradient>
-        <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 44 0 H 0 V 44" fill="none" stroke="#c9d1d9" stroke-width="0.65" opacity="0.085"/>
-      <circle cx="0" cy="0" r="1.2" fill="#58a6ff" opacity="0.13"/>
-    </pattern>
     <clipPath id="card"><rect x="3" y="3" width="434" height="934" rx="16"/></clipPath>
-    <clipPath id="portrait"><rect x="10" y="40" width="420" height="448" rx="12"/></clipPath>
   </defs>
 
   <style>
@@ -58,22 +50,21 @@
     @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.25 } }
 
     @media (prefers-reduced-motion: no-preference) {
-      .motion-scan { animation: scan 8s linear infinite; }
-      .orbit--fwd  { animation: spin 42s linear infinite; }
-      .orbit--rev  { animation: rspin 34s linear infinite; }
-      .blink       { animation: blink 1.15s steps(1) infinite; }
-      .pulse       { animation: pulse 2.4s ease-in-out infinite; }
+      .motion-scan { animation: scan 8s steps(160) infinite; }
+      .orbit--fwd  { animation: spin 42s steps(840) infinite; }
+      .orbit--rev  { animation: rspin 34s steps(680) infinite; }
+      .blink       { animation: blink 1.2s steps(1) infinite; }
+      .pulse       { animation: pulse 2.4s steps(24) infinite; }
     }
     @media (prefers-reduced-motion: reduce) { .motion-scan { display: none; } }
   </style>
 
   <rect width="440" height="940" rx="18" fill="url(#bg)"/>
-    <rect x="3" y="3" width="434" height="30" rx="16" fill="#161b22" fill-opacity="0.84"/>
+  <rect x="3" y="3" width="434" height="30" rx="16" fill="#161b22" fill-opacity="0.84"/>
 
   <g clip-path="url(#card)">
-    <g clip-path="url(#portrait)">
-      <rect x="10" y="40" width="420" height="448" fill="url(#grid)"/>
-    </g>
+    <path d="M44 40v448M88 40v448M132 40v448M176 40v448M220 40v448M264 40v448M308 40v448M352 40v448M396 40v448M10 44h420M10 88h420M10 132h420M10 176h420M10 220h420M10 264h420M10 308h420M10 352h420M10 396h420M10 440h420M10 484h420" stroke="#c9d1d9" stroke-width="0.65" opacity="0.085"/>
+    <path d="M44 44h0M44 88h0M44 132h0M44 176h0M44 220h0M44 264h0M44 308h0M44 352h0M44 396h0M44 440h0M44 484h0M88 44h0M88 88h0M88 132h0M88 176h0M88 220h0M88 264h0M88 308h0M88 352h0M88 396h0M88 440h0M88 484h0M132 44h0M132 88h0M132 132h0M132 176h0M132 220h0M132 264h0M132 308h0M132 352h0M132 396h0M132 440h0M132 484h0M176 44h0M176 88h0M176 132h0M176 176h0M176 220h0M176 264h0M176 308h0M176 352h0M176 396h0M176 440h0M176 484h0M220 44h0M220 88h0M220 132h0M220 176h0M220 220h0M220 264h0M220 308h0M220 352h0M220 396h0M220 440h0M220 484h0M264 44h0M264 88h0M264 132h0M264 176h0M264 220h0M264 264h0M264 308h0M264 352h0M264 396h0M264 440h0M264 484h0M308 44h0M308 88h0M308 132h0M308 176h0M308 220h0M308 264h0M308 308h0M308 352h0M308 396h0M308 440h0M308 484h0M352 44h0M352 88h0M352 132h0M352 176h0M352 220h0M352 264h0M352 308h0M352 352h0M352 396h0M352 440h0M352 484h0M396 44h0M396 88h0M396 132h0M396 176h0M396 220h0M396 264h0M396 308h0M396 352h0M396 396h0M396 440h0M396 484h0" stroke="#58a6ff" stroke-width="2.4" stroke-linecap="round" opacity="0.13"/>
     <ellipse cx="220" cy="264" rx="205.8" ry="215.04" fill="url(#halo)"/>
     <ellipse class="orbit orbit--fwd" style="transform-origin:220px 264px"
              cx="220" cy="264" rx="184.8" ry="197.12" fill="none"
