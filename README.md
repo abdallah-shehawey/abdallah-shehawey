@@ -167,6 +167,11 @@ and a Raspberry Pi handles the pedestrian camera, the traffic light and a live d
 </p>
 
 <p align="center">
+  <picture><img height="165" src="https://github-readme-stats-fjlm.vercel.app/api?username=abdallah-shehawey&show_icons=true&bg_color=0b1017&title_color=58a6ff&text_color=c5d2e0&icon_color=3fb950&border_color=182231" alt="GitHub Stats" /></picture>
+  <picture><img height="165" src="https://github-readme-streak-stats-three-sand.vercel.app?user=abdallah-shehawey&background=0b1017&ring=58a6ff&fire=3fb950&currStreakLabel=58a6ff&sideLabels=c5d2e0&currStreakNum=e6edf6&sideNums=e6edf6&dates=8b949e&border=182231" alt="GitHub Streak" /></picture>
+</p>
+
+<p align="center">
   <picture><img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/divider.svg?v=a80ccd500d" width="900" height="30" alt="" /></picture>
 </p>
 
@@ -208,45 +213,6 @@ and a Raspberry Pi handles the pedestrian camera, the traffic light and a live d
 <!-- posts:end -->
 
 I write <a href="https://shinux.vercel.app"><b>shinux</b></a> in English and Arabic: Embedded Linux, RTOS internals and everyday Linux.
-
-<p align="center">
-  <picture><img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/divider.svg?v=a80ccd500d" width="900" height="30" alt="" /></picture>
-</p>
-
-<details>
-<summary><b>How this page is built, and how to make your own</b></summary>
-<br />
-
-Every picture here is an SVG drawn by a small Python script, standard library only (the ASCII portrait also needs Pillow and NumPy).
-They live in this repo, so no badge service can time out and leave a broken icon behind. The view counter is the only thing that comes from outside.
-
-| Picture | Drawn by |
-| --- | --- |
-| Chip pinout | [`make-pinout.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/make-pinout.py) |
-| V2X simulation | [`make-v2x.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/make-v2x.py) |
-| Project cards | [`make-projects.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/make-projects.py) |
-| Character LCD | [`make-lcd.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/make-lcd.py) |
-| Logic analyzer | [`make-activity.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/make-activity.py), redrawn every day by [a workflow](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/.github/workflows/refresh.yml) |
-| Instrument cluster | [`make-cluster.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/make-cluster.py), by the same workflow |
-| Career graph | [`make-journey.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/make-journey.py) |
-| ASCII portrait | [`make-banner.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/make-banner.py) |
-
-To make your own:
-
-1. Fork this repo and rename the fork to your username.
-2. Put your username, skills, pins, numbers and career in [`assets/data.py`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/data.py) and run `make`. It also points every picture at your copy.
-3. Change the text and the links in `README.md`, and draw your own banner.
-4. Enable the Refresh workflow in the Actions tab.
-
-The big pictures come in three sizes. GitHub's README column is 846px wide on a desktop, 575px on half a screen and 308px on a phone,
-and the text inside an SVG shrinks with it.
-
-An animated SVG is painted again from scratch on every frame, so most of what moves here moves in small steps,
-and all of it stops for anyone who asked their system for less motion.
-
-Where the logos come from, and their licences: [`CREDITS.md`](https://github.com/abdallah-shehawey/abdallah-shehawey/blob/main/assets/logos/CREDITS.md).
-
-</details>
 
 <p align="center">
   <picture><img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/divider.svg?v=a80ccd500d" width="900" height="30" alt="" /></picture>
