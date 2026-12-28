@@ -1,6 +1,6 @@
 """What every generated picture shares: palette, type, the terminal window, README stamps.
 
-Standard library only. Three rules the other scripts lean on:
+Standard library only. Four rules the other scripts lean on:
 
 * An SVG shrinks as a whole and its text shrinks with it, and GitHub's README column is
   not the window: 846px on a full desktop window, 575px on half a 1920 screen, 398px on
@@ -10,11 +10,18 @@ Standard library only. Three rules the other scripts lean on:
   out of its box.
 * An SVG used as an image is repainted whole on every animated frame. Motion is stepped
   wherever the eye does not mind, and off under prefers-reduced-motion.
+* README.md names every picture by its raw.githubusercontent.com address. A relative path
+  ends up there too, but through a redirect on github.com that costs a first visit up to
+  half a second per picture.
 """
 
 import hashlib
+import json
 import os
 import re
+import subprocess
+import sys
+import urllib.request
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -114,27 +121,70 @@ def logo_size(name, size, stretch=1.35):
     return w, w / ratio
 
 
-# ------------------------------------------------------------------ output
-def save(files, alt=None):
-    """Write the files, stamp README.md with their hashes, refresh alt texts.
+# ------------------------------------------------------------------ GitHub
+def graphql(query, **variables):
+    """Ask GitHub's API, with GITHUB_TOKEN or else a logged-in `gh`."""
+    token = os.environ.get("GITHUB_TOKEN") or subprocess.run(
+        ["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
+    request = urllib.request.Request(
+        "https://api.github.com/graphql", json.dumps({"query": query, "variables": variables}).encode(),
+        {"Authorization": f"bearer {token}", "User-Agent": "profile-readme"})
+    with urllib.request.urlopen(request, timeout=30) as reply:
+        body = json.load(reply)
+    if body.get("errors"):
+        sys.exit(f"GitHub said no: {body['errors'][0]['message']}")
+    return body["data"]
 
-    GitHub caches README images by URL, so every reference carries ?v=<hash>.
-    """
+
+def write(folder, files):
+    """Files README.md does not stamp, because they are redrawn every day."""
+    os.makedirs(folder, exist_ok=True)
+    for name, svg in files.items():
+        with open(os.path.join(folder, name), "w", encoding="utf-8") as fh:
+            fh.write(svg)
+        print(f"wrote {folder}/{name}  ({len(svg.encode()) / 1024:.1f} KB)")
+
+
+# ------------------------------------------------------------------ README
+def fill(name, body):
+    """Put body between <!-- name:start --> and <!-- name:end -->. True if that changed README.md."""
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
     with open(README, encoding="utf-8") as fh:
-        readme = fh.read()
+        old = fh.read()
+    new = re.sub(f"{re.escape(start)}.*?{re.escape(end)}", lambda _: f"{start}\n{body}\n{end}", old, flags=re.S)
+    if new != old:
+        with open(README, "w", encoding="utf-8") as fh:
+            fh.write(new)
+    return new != old
+
+
+def save(files, alt=None):
+    """Write the files, stamp README.md with their hashes, refresh alt texts and heights.
+
+    Browsers and GitHub's servers cache a picture by its URL, so every reference carries
+    ?v=<hash>. The username comes from data.py, so a fork points at its own pictures. A
+    <source> with a width and a height holds the picture's place while it loads.
+    """
+    from data import LOGIN                          # data.py imports this file
+    repo = f"https://raw.githubusercontent.com/{LOGIN}/{LOGIN}/"
+    with open(README, encoding="utf-8") as fh:
+        readme = re.sub(r'https://raw\.githubusercontent\.com/[^/"]+/[^/"]+/', repo, fh.read())
     for name, svg in files.items():
         path = os.path.join(HERE, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
         digest = hashlib.sha256(svg.encode()).hexdigest()[:10]
-        readme, hits = re.subn(rf'(assets/{re.escape(name)})(\?v=[0-9a-f]+)?"',
-                               rf'\1?v={digest}"', readme)
+        readme, hits = re.subn(rf'"[^"]*\bassets/{re.escape(name)}(\?v=[0-9a-f]+)?"',
+                               f'"{repo}main/assets/{name}?v={digest}"', readme)
+        w, h = map(float, re.search(r'<svg[^>]* width="([\d.]+)" height="([\d.]+)"', svg).groups())
+        readme = re.sub(rf'(<source [^>]*\bassets/{re.escape(name)}\b[^>]* width="(\d+)" height=")\d+',
+                        lambda m: m.group(1) + str(round(int(m.group(2)) * h / w)), readme)
         print(f"wrote {name}  ({len(svg.encode()) / 1024:.1f} KB)"
               + ("" if hits else "  -- not referenced in README.md"))
     for name, words in (alt or {}).items():
         words = escape(words, {'"': "&quot;"})
-        readme = re.sub(rf'(<img src="assets/{re.escape(name)}[^>]*\balt=")[^"]*"',
+        readme = re.sub(rf'(<img src="[^"]*\bassets/{re.escape(name)}[^>]*\balt=")[^"]*"',
                         lambda m: m.group(1) + words + '"', readme)
     with open(README, "w", encoding="utf-8") as fh:
         fh.write(readme)

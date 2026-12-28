@@ -4,7 +4,12 @@ A skill is ("Label", "logo"), where logo is a file in assets/logos/. Any viewBox
 the logo is scaled to fit. Where the logos come from: assets/logos/CREDITS.md.
 """
 
+import os
+
 from kit import BLUE, GREEN, ORANGE, PINK, PURPLE, RED, TEAL, YELLOW
+
+# My GitHub username, which is also the name of this repo. The workflow knows its own.
+LOGIN = os.environ.get("GITHUB_REPOSITORY_OWNER") or "abdallah-shehawey"
 
 GROUPS = [
     ("Languages", [

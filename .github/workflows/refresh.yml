@@ -1,13 +1,14 @@
 name: Refresh
 
-# Every morning: redraw the activity capture, and list a new blog post if I published one.
+# Every morning: redraw the activity capture and the instrument cluster, and list a new
+# blog post if I published one.
 on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [assets/make-activity.py, assets/kit.py, .github/workflows/refresh.yml]
+    paths: [assets/make-activity.py, assets/make-cluster.py, assets/kit.py, .github/workflows/refresh.yml]
 
 permissions:
   contents: write
@@ -26,16 +27,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Redraw the activity capture
-        run: python3 assets/make-activity.py output
+      - name: Redraw the activity capture and the instrument cluster
+        run: |
+          python3 assets/make-activity.py output
+          python3 assets/make-cluster.py output
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # A single commit without a parent, so the branch never grows beyond three files.
+      # A single commit without a parent, so the branch never grows beyond six files.
       - name: Publish it on the output branch
         run: |
           git add --force output
-          commit=$(git commit-tree "$(git write-tree --prefix=output/)" -m "chore: refresh the activity capture")
+          commit=$(git commit-tree "$(git write-tree --prefix=output/)" -m "chore: refresh the daily pictures")
           git reset --quiet
           git push --force origin "$commit:refs/heads/output"
 

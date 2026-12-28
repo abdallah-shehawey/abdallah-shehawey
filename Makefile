@@ -1,7 +1,8 @@
 # Redraws the pictures in README.md. What they say is in assets/data.py.
 #
 #   make            everything that needs no network, Python's standard library only
-#   make activity   the contribution capture, into output/ (needs `gh auth login`)
+#   make activity   the contribution capture and the instrument cluster, into output/
+#                   (needs `gh auth login`)
 #   make posts      the blog list in README.md
 #   make banner     the ASCII portrait and the icons (needs pillow and numpy)
 
@@ -19,6 +20,7 @@ all:
 
 activity:
 	$(PYTHON) assets/make-activity.py output
+	$(PYTHON) assets/make-cluster.py output
 
 posts:
 	$(PYTHON) assets/update-posts.py

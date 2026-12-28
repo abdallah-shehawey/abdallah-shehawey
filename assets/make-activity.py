@@ -7,17 +7,13 @@ Needs GITHUB_TOKEN, or a logged-in `gh`. .github/workflows/refresh.yml runs it e
 and publishes the result on the `output` branch, so main never fills up with robot commits.
 """
 
-import json
-import os
-import subprocess
 import sys
-import urllib.request
 from datetime import date
 
+from data import LOGIN
 from kit import (BLUE, DIM, FAINT, GREEN, LINE, ORANGE, PANEL, PURPLE, RED, TEXT, WHITE, YELLOW,
-                 keyframes, num, text, width, window)
+                 graphql, keyframes, num, text, width, window, write)
 
-LOGIN = os.environ.get("GITHUB_REPOSITORY_OWNER") or "abdallah-shehawey"
 QUERY = """query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar {
   weeks { contributionDays { date weekday contributionCount contributionLevel } } } } } }"""
 
@@ -25,19 +21,6 @@ LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH
 GREENS = [None, "#0e4429", "#006d32", "#26a641", "#39d353"]        # GitHub's own contribution greens
 PROBES = [("Sun", "#c08457"), ("Mon", RED), ("Tue", ORANGE), ("Wed", YELLOW), ("Thu", GREEN), ("Fri", BLUE), ("Sat", PURPLE)]
 DARK = "#0b1017"
-
-
-def fetch():
-    token = os.environ.get("GITHUB_TOKEN") or subprocess.run(
-        ["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
-    request = urllib.request.Request(
-        "https://api.github.com/graphql", json.dumps({"query": QUERY, "variables": {"login": LOGIN}}).encode(),
-        {"Authorization": f"bearer {token}", "User-Agent": "profile-readme"})
-    with urllib.request.urlopen(request, timeout=30) as reply:
-        body = json.load(reply)
-    if body.get("errors"):
-        sys.exit(f"GitHub said no: {body['errors'][0]['message']}")
-    return body["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 
 def runs(values):
@@ -133,9 +116,10 @@ def card(W, weeks, days):
         out.append(f'<path d="M{num(a + 4)} {y}H{num(b - 4)}L{num(b)} {y + h // 2}L{num(b - 4)} {y + h}H{num(a + 4)}L{num(a)} {y + h // 2}Z" fill="{PURPLE}" fill-opacity=".16" stroke="{PURPLE}" stroke-opacity=".75"/>'
                    + (text((a + b) / 2, y + 13.6, label, 10, TEXT, "middle") if label else ""))
 
-    # the capture runs once per loop: a cover slides away to the right
+    # the capture runs once per loop: a cover slides away to the right. It is thin enough
+    # to read the last capture through, so the chart says something from the first moment
     span = num(x1 - x0)
-    out.append(f'<g clip-path="url(#plot)"><g class="sweep"><rect x="{x0}" y="{top + 23}" width="{num(x1 - x0 + 20)}" height="{bottom - top - 24}" fill="{DARK}" fill-opacity=".86"/>'
+    out.append(f'<g clip-path="url(#plot)"><g class="sweep"><rect x="{x0}" y="{top + 23}" width="{num(x1 - x0 + 20)}" height="{bottom - top - 24}" fill="{DARK}" fill-opacity=".6"/>'
                f'<path d="M{x0} {top + 23}V{bottom}" stroke="{WHITE}" stroke-width="1.4"/><path d="M{x0 - 4} {top + 23}h8l-4 6Z" fill="{WHITE}"/></g></g>')
 
     # measurements
@@ -151,24 +135,21 @@ def card(W, weeks, days):
     today = date.today()
     out.append(text(pad + 2, y + 9, "1 sample = 1 day" if big else "last 26 weeks", 10, FAINT)
                + text(W - pad - 2, y + 9, f"captured {today.day} {today:%b %Y}", 10, FAINT, "end"))
-    T = 18
+    T = 20
     css = (f".sweep{{transform:translateX({span}px);animation:sweep {T}s infinite steps({len(shown)},end)}}"
-           + keyframes("sweep", T, [(0, "transform:translateX(0)"), (8, f"transform:translateX({span}px)"), (T, f"transform:translateX({span}px)")])
+           + keyframes("sweep", T, [(0, "transform:translateX(0)"), (6, f"transform:translateX({span}px)"), (T, f"transform:translateX({span}px)")])
            + ".run{animation:run 1s infinite step-end}" + keyframes("run", 1, [(0, "opacity:1"), (.5, "opacity:.25")]))
     defs = f'<clipPath id="plot"><rect x="{x0 - 4}" y="{top}" width="{num(x1 - x0 + 5)}" height="{bottom - top}"/></clipPath>'
     return window(W, y + 9 + (18 if big else 14), "sigrok-cli --driver github --time 1y" if big else "sigrok-cli -d github", "".join(out), defs, css)
 
 
 def main():
-    folder = sys.argv[1] if len(sys.argv) > 1 else "output"
-    weeks = [week["contributionDays"] for week in fetch()["weeks"]]
+    year = graphql(QUERY, login=LOGIN)["user"]["contributionsCollection"]["contributionCalendar"]
+    weeks = [week["contributionDays"] for week in year["weeks"]]
     days = [d for week in weeks for d in week]
-    os.makedirs(folder, exist_ok=True)
-    for name, w in (("activity", 900), ("activity-medium", 600), ("activity-mobile", 346)):
-        svg = card(w, weeks, days)
-        with open(os.path.join(folder, f"{name}.svg"), "w", encoding="utf-8") as fh:
-            fh.write(svg)
-        print(f"wrote {folder}/{name}.svg  ({len(svg.encode()) / 1024:.1f} KB)")
+    write(sys.argv[1] if len(sys.argv) > 1 else "output",
+          {"activity.svg": card(900, weeks, days), "activity-medium.svg": card(600, weeks, days),
+           "activity-mobile.svg": card(346, weeks, days)})
 
 
 if __name__ == "__main__":
