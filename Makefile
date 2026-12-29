@@ -5,6 +5,9 @@
 #                   (needs `gh auth login`)
 #   make posts      the blog list in README.md
 #   make banner     the ASCII portrait and the icons (needs pillow and numpy)
+#
+# The project animations in assets/art are drawn by the portfolio's repo (npm run readme-art);
+# `make` only puts the cards around them.
 
 PYTHON ?= python3
 
