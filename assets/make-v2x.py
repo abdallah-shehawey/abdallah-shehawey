@@ -1,105 +1,115 @@
 #!/usr/bin/env python3
-"""The graduation project: the animation of my portfolio, in the portfolio's card.
+"""The graduation project at work: one message on its way through the car, 28 seconds a round.
 
     python3 assets/make-v2x.py
 
-One message at a time, eight times slower than the car: sent over ESP-NOW, handed from the
-ESP32 to the STM32 over UART, checked by one of the five modules, and answered by the
-Raspberry Pi. With animations off it shows second 4.3, a forward collision being stopped.
+It is sent over ESP-NOW, handed from the ESP32 to the STM32 over UART, checked by one of the
+five modules and answered by the Raspberry Pi, eight times slower than in the car. The drawing
+is assets/art/v2x-live.svg, see drawing.py. With animations off it shows second 4.3, a forward
+collision being stopped.
 """
 
-from kit import save
-from portfolio import (BACK, BOX, DIM, GREEN, INK, LINE, SOFT, TEAL, card, drawing, icon, label, measure, pill, tags, wrap)
+from drawing import drawing
+from kit import BLUE, DIM, LINE, WHITE, blink, num, save, text, width, window
 
-TITLE = "V2X Collision Avoidance System"
-BADGES = [("Graduation Project", "graduation", GREEN), ("2025 – 2026", None, None), ("Graded Excellent", "award", TEAL)]
-ROLE = "Graduation Project — Team Lead"
-PLACE = ("Electronics & Communication Engineering,", "Al-Azhar University")
-STATS = [("5", "ADAS modules"), ("50 ms", "Real-time cycle"), ("4", "V2X domains")]
-POINTS = ["STM32F446RE safety core on FreeRTOS: five modules, each graded Safe, Warning or Critical every 50 ms",
-          "MCAL and HAL drivers written from scratch in C",
-          "Cars talk over ESP-NOW through two ESP32-S3 boards, no Wi-Fi network needed",
-          "Raspberry Pi: MQTT traffic light, ONNX pedestrian camera, live dashboard, phone remote",
-          "One safety guard blocks every unsafe move"]
-TOOLS = [("STM32", "st"), ("FreeRTOS", "freertos"), ("Embedded C", "embedded-c"), ("ESP-NOW", "espressif"),
-         ("Raspberry Pi", "raspberrypi"), ("MQTT", None), ("Python", "python"), ("ONNX / YOLO", None)]
-
-
-def badges(x, y, items, size, height, pad=9, gap=6):
-    out = []
-    for words, logo, colour in items:
-        markup, w = pill(x, y, words, logo, size, height, pad, colour or "#e2e6ea", colour or BOX, colour)
-        out.append(markup)
-        x += w + gap
-    return "".join(out)
+T = 28
+SPECS = {
+    "Project": "V2X Collision Avoidance",
+    "Role": "Team lead of eight",
+    "Grade": "Excellent",
+    "Safety": "STM32F446RE, FreeRTOS",
+    "Radio": "2x ESP32-S3, ESP-NOW",
+    "Host": "Raspberry Pi, Python",
+    "Light": "Traffic light over MQTT",
+    "Camera": "Pedestrians, ONNX model",
+    "Guard": "Blocks every unsafe move",
+}
+# The module at work in the drawing, and since when. The rows light up with it.
+MODULES = [("FCW", "Forward collision", 0), ("EEBL", "Emergency brake light", 6.4), ("BSW", "Blind spot", 11.2),
+           ("DNPW", "Do not pass", 17.6), ("IMA", "Intersection", 22.4)]
 
 
-def stats(x, y, width, height, big, small):
-    w = (width - 20) / 3
-    return "".join(f'<rect x="{x + i * (w + 10):.1f}" y="{y}" width="{w:.1f}" height="{height}" rx="8" fill="{BOX}" fill-opacity=".7" stroke="{LINE}"/>'
-                   + label(x + i * (w + 10) + w / 2, y + height * .46, value, big, TEAL, "middle")
-                   + label(x + i * (w + 10) + w / 2, y + height * .8, name, small, DIM, "middle") for i, (value, name) in enumerate(STATS))
+def spaced(x, y, s, size, fill, gap):
+    """Small letter-spaced capitals, the way the banner names its panels."""
+    return (f'<text x="{num(float(x))}" y="{num(float(y))}" font-size="{size}" fill="{fill}" letter-spacing="{gap}" '
+            f'textLength="{num(width(s, size) + gap * len(s))}">{s}</text>')
 
 
-def button(x, y, size=13.5, height=38):
-    words = "View on GitHub"
-    w = measure(words, size) + 62
-    return f'<rect x="{x}" y="{y:g}" width="{w:.1f}" height="{height}" rx="8" fill="{TEAL}"/>{icon("github", x + 18, y + height / 2 - 9, 18, BACK)}' + label(x + 44, y + height / 2 + size * .36, words, size, BACK)
+def panel(x, y, w, h):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{num(float(h))}" rx="12" fill="#161b22" fill-opacity=".42" stroke="url(#edge)" stroke-opacity=".42"/>'
 
 
-def frame(x, y, width):
-    """The drawing with the thin teal edge it has on the site."""
-    picture, height = drawing("v2x-live", x, y, width)
-    return (f'<g clip-path="url(#art)"><rect x="{x}" y="{y}" width="{width}" height="{height:.1f}" fill="{BACK}"/>{picture}</g>'
-            f'<rect x="{x}" y="{y}" width="{width}" height="{height:.1f}" rx="11" fill="none" stroke="{TEAL}" stroke-opacity=".32"/>',
-            height, f'<clipPath id="art"><rect x="{x}" y="{y}" width="{width}" height="{height:.1f}" rx="11"/></clipPath>')
+def heading(x, y, right, s, size, fill, weight=None):
+    end = x + width(s, size) + 12
+    return text(x, y, s, size, fill, weight=weight) + f'<path d="M{num(end)} {num(y - 4)}H{right}" stroke="#30363d"/>'
+
+
+def row(x, y, key, value, size, column):
+    """`Key: ..... value`, as in the banner."""
+    start = x + max(width(key + ":", size) + 8, column * .62)
+    return (text(x, y, key + ":", size, BLUE, weight=600) + text(x + column, y, value, size, "#c9d1d9")
+            + f'<path d="M{num(start)} {num(y - 3)}H{num(x + column - 8.0)}" stroke="#3d4855" stroke-dasharray="1.5 3.5" stroke-linecap="round"/>')
+
+
+def road(x, y, w, radius=10):
+    """The drawing in its own frame. Returns markup, height and the clip it needs."""
+    picture, h = drawing("v2x-live", x, y, w)
+    box = f'x="{x}" y="{y}" width="{w}" height="{num(h)}" rx="{radius}"'
+    edge = f'<rect {box} fill="none" stroke="{LINE}"/>' if radius else f'<path d="M{x} {num(y + h)}h{w}" stroke="{LINE}"/>'
+    return f'<g clip-path="url(#road)"><rect {box} fill="#0b1017"/>{picture}</g>{edge}', h, f'<clipPath id="road"><rect {box}/></clipPath>'
 
 
 def wide():
-    """Text on one side, the car's inside on the other, both ending on the same line."""
-    W, pad, side = 900, 28, 342
-    x = pad + side + 28
-    picture, height, clip = frame(x, 52, W - pad - x)
-    bottom = 52 + height
-    out = [label(x, 40, "// inside the car, every 50 ms", 12, DIM), picture, badges(pad, 26, BADGES, 10.6, 24, 7, 4.5),
-           label(pad, 90, "V2X Collision", 33, "url(#ink)"), label(pad, 126, "Avoidance System", 33, "url(#ink)"),
-           label(pad, 151, ROLE, 13, TEAL), label(pad, 169, PLACE[0], 12, DIM), label(pad, 184, PLACE[1], 12, DIM),
-           stats(pad, 202, side, 52, 18, 10.8)]
-    y = 278
-    for point in POINTS:
-        out.append(f'<path d="M{pad + 1} {y - 8}l5 3.6-5 3.6Z" fill="{GREEN}"/>')
-        for line in wrap(point, 12.6, side - 16):
-            out.append(label(pad + 16, y, line, 12.6, SOFT))
-            y += 16.5
-        y += 5
-    rows, _ = tags(pad, bottom - 38 - 14 - 78, side, TOOLS, 11.6, 22)
-    out += [rows, button(pad, bottom - 38)]
-    return card(W, bottom + 28, TITLE, "".join(out), clip)
+    """The car on the right, its data sheet on the left."""
+    W, pad, top, side, size, step = 900, 18, 48, 388, 12, 21.6
+    x = pad + side + 14
+    picture, h, clip = road(x, top, W - pad - x)
+    left, right, column = pad + 14, pad + side - 14, 94
+    out = [panel(pad, top, side, h), spaced(left, top + 19, "V2X / GRADUATION PROJECT", 8.5, "#6e7b8b", 1.5)]
+    css, y = "", top + 48.0
+
+    def rows(names):
+        nonlocal y
+        for name in names:
+            y += step
+            out.append(row(left + 10, y, name, SPECS[name], size, column))
+        y += step + 11
+
+    out.append(heading(left, y, right, "shehawey@v2x", size, WHITE, 600))
+    rows(["Project", "Role", "Grade"])
+    out.append(heading(left, y, right, "- ON BOARD", 10.5, DIM))
+    rows(["Safety", "Radio", "Host"])
+    out.append(heading(left, y, right, "- SAFETY MODULES, EVERY 50 MS", 10.5, DIM))
+    for i, (name, words, start) in enumerate(MODULES):
+        y += step
+        end = MODULES[i + 1][2] if i < len(MODULES) - 1 else T
+        out.append(f'<g class="m{i}"><rect x="{left}" y="{num(y - 14.5)}" width="{right - left}" height="20.5" rx="5" fill="{BLUE}" fill-opacity=".13"/>'
+                   f'<path d="M{left} {num(y - 10)}v11.5" stroke="{BLUE}" stroke-width="2.4" stroke-linecap="round"/></g>' + row(left + 10, y, name, words, size, column))
+        css += f".m{i}{{opacity:{int(start <= 4.3 < end)};animation:m{i} {T}s infinite step-end}}" + blink(f"m{i}", T, [(start, end)])
+    y += step + 11
+    out.append(heading(left, y, right, "- ON THE ROAD", 10.5, DIM))
+    rows(["Light", "Camera", "Guard"])
+    out.append(spaced(left, top + h - 14, "ONE MESSAGE AT A TIME, SLOWED DOWN 8 TIMES", 8.5, DIM, 1.3))
+    return window(W, round(top + h + pad), "./v2x --live", picture + "".join(out), clip, css)
 
 
-def medium():
-    W, pad = 600, 22
-    picture, height, clip = frame(pad, 146, W - 2 * pad)
-    y = 146 + height + 14
-    rows, end = tags(pad, y, W - 2 * pad, TOOLS, 11.4, 24)
-    out = [badges(pad, 22, BADGES, 11.8, 25), label(pad, 84, TITLE, 30, "url(#ink)"), label(pad, 106, ROLE, 13.4, TEAL),
-           label(pad, 126, " ".join(PLACE), 12.4, DIM), picture, rows]
-    return card(W, end + 22, TITLE, "".join(out), clip)
-
-
-def phone():
-    """The drawing goes edge to edge, or its small print would not survive the shrinking."""
-    W, pad = 346, 18
-    picture, height = drawing("v2x-live", 0, 144, W)
-    y = 144 + height
-    out = [badges(pad, 18, [BADGES[0], BADGES[2]], 11.6, 25), label(pad, 74, "V2X Collision", 27, "url(#ink)"), label(pad, 103, "Avoidance System", 27, "url(#ink)"),
-           label(pad, 126, ROLE, 13.4, TEAL), f'<rect y="144" width="{W}" height="{height:.1f}" fill="{BACK}"/>{picture}<path d="M0 144H{W}M0 {y:.1f}H{W}" stroke="{LINE}"/>',
-           stats(pad, round(y + 16), W - 2 * pad, 56, 19, 11.6)]
-    return card(W, y + 16 + 56 + 18, TITLE, "".join(out))
+def stacked(W, pad, top, size, step, columns, column, names):
+    """The car first, what it is made of below."""
+    picture, h, clip = road(pad, top, W - 2 * pad, 10 if W > 400 else 0)
+    y, lines = top + h + (12 if W > 400 else 0), -(-len(names) // columns)
+    x, w = max(pad, 14), W - 2 * max(pad, 14)
+    ph = 30 + lines * step + 6
+    out = [panel(x, round(y), w, ph) if W > 400 else ""]
+    out.append(spaced(x + 14 if W > 400 else x + 4, y + 20, "V2X / GRADUATION PROJECT", 8.5, "#6e7b8b", 1.5))
+    for i, name in enumerate(names):
+        out.append(row(x + (16 if W > 400 else 4) + i % columns * (w / columns), y + 24 + (i // columns + .8) * step, name, SPECS[name], size, column))
+    return window(W, round(y + ph + (16 if W > 400 else 10)), "./v2x --live", picture + "".join(out), clip)
 
 
 def main():
-    save({"v2x.svg": wide(), "v2x-medium.svg": medium(), "v2x-mobile.svg": phone()},
+    save({"v2x.svg": wide(),
+          "v2x-medium.svg": stacked(600, 16, 48, 11.4, 21, 2, 74, ["Project", "Safety", "Role", "Radio", "Grade", "Host"]),
+          "v2x-mobile.svg": stacked(346, 3, 32, 12, 22, 1, 84, ["Project", "Role", "Safety", "Radio", "Host"])},
          {"v2x.svg": "Animation of my graduation project, slowed down eight times to follow one message. Another car sends it over ESP-NOW, an ESP32-S3 hands it to the STM32F446RE over UART, "
                      "one of the five safety modules sets its two flag bits, the buzzer and the LEDs answer, and the Raspberry Pi blocks the unsafe move. "
                      "Forward collision, emergency brake light, blind spot, do not pass and intersection take turns."})
