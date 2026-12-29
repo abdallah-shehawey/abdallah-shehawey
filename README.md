@@ -79,8 +79,8 @@ to AUTOSAR and Embedded Linux, with a focus on the automotive field. Based in El
     <picture>
       <source media="(max-width: 540px), (min-width: 768px) and (max-width: 860px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/v2x-mobile.svg?v=af1f8eaa0b">
       <source media="(max-width: 1200px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/v2x-medium.svg?v=78c2e2cce2">
-      <source media="(min-width: 1298px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/v2x.svg?v=34953b930e" width="846" height="560">
-      <img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/v2x.svg?v=34953b930e" width="900" alt="Animation of my graduation project, slowed down eight times to follow one message. Another car sends it over ESP-NOW, an ESP32-S3 hands it to the STM32F446RE over UART, one of the five safety modules sets its two flag bits, the buzzer and the LEDs answer, and the Raspberry Pi blocks the unsafe move. Forward collision, emergency brake light, blind spot, do not pass and intersection take turns." />
+      <source media="(min-width: 1298px)" srcset="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/v2x.svg?v=62541e7db3" width="846" height="560">
+      <img src="https://raw.githubusercontent.com/abdallah-shehawey/abdallah-shehawey/main/assets/v2x.svg?v=62541e7db3" width="900" alt="Animation of my graduation project, slowed down eight times to follow one message. Another car sends it over ESP-NOW, an ESP32-S3 hands it to the STM32F446RE over UART, one of the five safety modules sets its two flag bits, the buzzer and the LEDs answer, and the Raspberry Pi blocks the unsafe move. Forward collision, emergency brake light, blind spot, do not pass and intersection take turns." />
     </picture>
   </a>
 </p>

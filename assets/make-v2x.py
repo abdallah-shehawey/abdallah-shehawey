@@ -25,12 +25,12 @@ TOOLS = [("STM32", "st"), ("FreeRTOS", "freertos"), ("Embedded C", "embedded-c")
          ("Raspberry Pi", "raspberrypi"), ("MQTT", None), ("Python", "python"), ("ONNX / YOLO", None)]
 
 
-def badges(x, y, items, size, height):
+def badges(x, y, items, size, height, pad=9, gap=6):
     out = []
     for words, logo, colour in items:
-        markup, w = pill(x, y, words, logo, size, height, 9, colour or "#e2e6ea", colour or BOX, colour)
+        markup, w = pill(x, y, words, logo, size, height, pad, colour or "#e2e6ea", colour or BOX, colour)
         out.append(markup)
-        x += w + 6
+        x += w + gap
     return "".join(out)
 
 
@@ -61,7 +61,7 @@ def wide():
     x = pad + side + 28
     picture, height, clip = frame(x, 52, W - pad - x)
     bottom = 52 + height
-    out = [label(x, 40, "// inside the car, every 50 ms", 12, DIM), picture, badges(pad, 26, BADGES, 11, 24),
+    out = [label(x, 40, "// inside the car, every 50 ms", 12, DIM), picture, badges(pad, 26, BADGES, 10.6, 24, 7, 4.5),
            label(pad, 90, "V2X Collision", 33, "url(#ink)"), label(pad, 126, "Avoidance System", 33, "url(#ink)"),
            label(pad, 151, ROLE, 13, TEAL), label(pad, 169, PLACE[0], 12, DIM), label(pad, 184, PLACE[1], 12, DIM),
            stats(pad, 202, side, 52, 18, 10.8)]
